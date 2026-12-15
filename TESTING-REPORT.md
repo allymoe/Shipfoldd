@@ -8,6 +8,7 @@
 | Unit tests | `npm test` | ✅ **17 / 17 passed** |
 | End-to-end (browser) | `npm run test:e2e` | ✅ **40 / 40 passed** (1.6 min) |
 | Catalogue product QA | `python3 scripts/catalog/batch.py N` (18 batches) | ✅ **356 / 356 generated products passed**: interaction checks at desktop and phone widths, ZIP verified, live page, demo and search confirmed |
+| Fresh clone from GitHub | `git clone` → `npm ci` → new empty database → `db:migrate` → `db:seed` → catalogue import → `npm run build` → `npm start` | ✅ 370 products imported, 0 build errors; 40/40 e2e and 17/17 unit tests pass from the clone; 68/68 real pages return 200 with no console errors, failed requests or phone-width overflow (desktop + 390 px); browser journeys pass: catalogue filters/sort/pagination/search, ⌘K search, live React demo in the product page, KES switch, guest cart, sign-up, free checkout → library → ZIP download, sign out/in, admin dashboard and all 15 admin sections |
 | Live catalogue walk | Playwright across `/products` pages 1–16 | ✅ **370 unique products** listed, 370/370 product pages load with a Buy button, 0 "Coming soon", sort and search work |
 
 ## Catalogue QA (356 generated products)
