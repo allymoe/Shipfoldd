@@ -1,0 +1,1 @@
+const out=document.querySelector(".out");setTimeout(()=>{out.classList.remove("typing");out.textContent="So sorry about that! Your parcel is at the Westlands depot and goes out for delivery today before 4pm. Here's a working tracking link ↗";},1800);

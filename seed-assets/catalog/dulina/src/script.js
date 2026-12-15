@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll(".like").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);let n=+b.dataset.n+(on?1:0);b.classList.remove("go");void b.offsetWidth;if(on)b.classList.add("go");const c=b.querySelector(".cnt");c.classList.remove("up");void c.offsetWidth;c.classList.add("up");c.querySelector("span").textContent=n.toLocaleString("en")});

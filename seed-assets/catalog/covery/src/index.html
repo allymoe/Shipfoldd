@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Covery — A sign-up form whose password rules tick off one by one as you type</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<form class="auth" id="f" novalidate><h2>Create your account</h2><label class="f"><span>Name</span><input id="name" type="text" ></label><label class="f"><span>E-mail</span><input id="email" type="email" ></label><label class="f"><span>Password</span><input id="pass" type="password" ></label><ul class="rules" aria-live="polite"><li data-r="len">At least 10 characters</li><li data-r="num">A number</li><li data-r="up">An upper-case letter</li><li data-r="sym">A symbol</li></ul><label class="row2" style="justify-content:flex-start;gap:8px"><input type="checkbox" id="terms"> I agree to the terms</label><button class="go" id="go" disabled>Create account</button><p class="ok" id="ok" role="status"></p></form>
+<script src="script.js"></script>
+</body>
+</html>

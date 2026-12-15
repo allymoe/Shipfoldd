@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+let n=0;document.querySelectorAll(".ripple").forEach(b=>b.addEventListener("click",e=>{const r=b.getBoundingClientRect();const x=e.clientX?e.clientX-r.left:r.width/2,y=e.clientY?e.clientY-r.top:r.height/2;const d=2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y));const i=document.createElement("i");i.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(x-d/2)+"px;top:"+(y-d/2)+"px";b.appendChild(i);i.addEventListener("animationend",()=>i.remove());$("#n").textContent=++n+(n===1?" ripple":" ripples")}));

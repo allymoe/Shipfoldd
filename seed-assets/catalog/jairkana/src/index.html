@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Customer success hub dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-topnav">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">CS</span><b>Customer success hub</b></div>
+  <nav><a href="#" class="on" data-icon="A"><span>Accounts</span></a><a href="#" class="" data-icon="H"><span>Health</span></a><a href="#" class="" data-icon="R"><span>Renewals</span></a><a href="#" class="" data-icon="P"><span>Playbooks</span></a><a href="#" class="" data-icon="T"><span>Tasks</span></a></nav>
+  <div class="me"><span class="avatar">MN</span><div><b>Felix Banda</b><small>CSMs</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Accounts</h1><p>Customer success hub · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Health score trend</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Health score trend chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Portfolio health</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Accounts</h2><input id="q" placeholder="Search…" aria-label="Search Accounts"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

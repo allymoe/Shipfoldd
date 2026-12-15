@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Toson — An undo snackbar for deletions, with a countdown ring</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="box"><h3>Inbox</h3><ul id="list"><li><span>Invoice from Halden Logistics</span><button aria-label="Delete">🗑</button></li><li><span>Team lunch on Friday?</span><button aria-label="Delete">🗑</button></li><li><span>Your order has shipped</span><button aria-label="Delete">🗑</button></li><li><span>Weekly report is ready</span><button aria-label="Delete">🗑</button></li><li><span>New comment on the design</span><button aria-label="Delete">🗑</button></li></ul></div><div class="snack" id="snack" role="status"><span id="msg"></span><button id="undo">Undo</button><svg viewBox="0 0 36 36" width="26" height="26"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 18 18)"/></svg></div>
+<script src="script.js"></script>
+</body>
+</html>

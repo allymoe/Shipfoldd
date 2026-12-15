@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+$("#g").addEventListener("pointermove",e=>{document.querySelectorAll(".fc").forEach(c=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")})});document.querySelectorAll(".fc").forEach(c=>c.onclick=()=>{document.querySelectorAll(".fc").forEach(x=>x.classList.toggle("sel",x===c));$("#n").textContent="Selected: "+c.querySelector("h3").textContent});

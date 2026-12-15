@@ -1,0 +1,123 @@
+# landing|in-demo brand|what it sells|headline|sub-headline|four features|hero mock (chat, chart, phone, code, cards, calendar, map, player)|audience
+landing|Paidup|invoicing software|Get paid in days, not months.|Send professional invoices, chase late payers automatically and accept card or M-Pesa in one link.|Branded invoices in a minute;Automatic payment reminders;Card, bank and M-Pesa payments;Cash-flow forecast|cards|freelancers and small businesses
+landing|Pulsebeat|a fitness app|Training that adapts to your week.|Short, smart workouts that adjust to your sleep, schedule and progress.|Plans that adapt daily;Workouts from 12 minutes;Heart-rate zones;Progress you can see|phone|busy people who want to get fit
+landing|Shelfwise|inventory software|Never run out of your best sellers.|Real-time stock across shops and warehouses, with reorder alerts before shelves go empty.|Live stock in every location;Low-stock alerts;Barcode scanning;Supplier purchase orders|chart|retailers and distributors
+landing|Lintwise|an AI code reviewer|Ship reviews in minutes, not days.|An AI reviewer that reads every pull request, explains risks and suggests fixes your team can accept in one click.|Line-by-line suggestions;Security checks;Learns your style guide;Works with GitHub and GitLab|code|engineering teams
+landing|Tableside|restaurant booking software|Full tables, fewer no-shows.|Online booking, deposits and SMS reminders that keep your restaurant busy every night.|Online booking widget;Deposits for busy nights;SMS reminders;Table plan|calendar|restaurants and cafés
+landing|Wayfinder|a travel planning app|Plan the whole trip in one place.|Flights, stays and day plans in a shared itinerary your whole group can edit.|Shared itineraries;Budget splitting;Offline maps;Booking inbox|map|travellers and groups
+landing|Studiocast|a podcast hosting platform|Launch your podcast this weekend.|Upload once and publish everywhere, with analytics and sponsorship tools built in.|One-click distribution;Listener analytics;Sponsor marketplace;Transcripts|player|creators and brands
+landing|Tutorly|an online tutoring marketplace|The right tutor, booked in two minutes.|Vetted tutors for every subject and level, with live lessons and progress reports for parents.|Vetted tutors;Live video lessons;Progress reports;Pay per lesson|calendar|students and parents
+landing|Harvestly|a farm management app|Know every field without walking it.|Crop plans, weather alerts and sales records for farms of any size — even offline.|Field and crop records;Weather alerts;Input costs and yields;Works offline|chart|farmers and co-operatives
+landing|Clinicflow|clinic software|Spend time with patients, not paperwork.|Appointments, notes, prescriptions and billing in one simple system for clinics.|Online appointments;Clinical notes;E-prescriptions;Billing and insurance|cards|clinics and practices
+landing|Moneyjar|a savings app|Save without thinking about it.|Round-ups, goals and automatic transfers that grow your savings every day.|Round-up savings;Goal pots;Auto-save rules;Interest paid daily|phone|young professionals
+landing|Briefcase|legal practice software|Run your firm from one screen.|Matters, time tracking, documents and invoices built for modern law firms.|Matter management;One-click time tracking;Document templates;Trust accounting|cards|law firms
+landing|Fleetline|fleet tracking|See every vehicle, every minute.|Live GPS, fuel monitoring and driver scores for fleets of five to five thousand.|Live GPS tracking;Fuel monitoring;Driver scorecards;Maintenance reminders|map|logistics companies
+landing|Ticketfold|event ticketing|Sell out your next event.|Beautiful event pages, fast checkout and check-in that works on any phone.|Branded event pages;Mobile tickets and QR check-in;Card and mobile money;Real-time sales|cards|event organisers
+landing|Mindwell|a meditation app|Ten quiet minutes a day.|Guided sessions for sleep, focus and stress, from teachers who actually live it.|Guided meditations;Sleep stories;Focus timer;Streaks and reminders|player|anyone who wants calm
+landing|Hirebeam|hiring software|Hire your next great teammate faster.|Post jobs everywhere, score candidates fairly and schedule interviews automatically.|Multi-board job posting;Structured scorecards;Interview scheduling;Offer letters|chart|growing companies
+landing|Stackmail|an e-mail API|E-mail that lands in the inbox.|A developer-first e-mail API with templates, analytics and 99.99% uptime.|Simple REST API;Template editor;Delivery analytics;Dedicated IPs|code|developers
+landing|Roomie|a rental listings app|Find a room you'll love living in.|Verified rooms and flatmates, with video tours and secure deposits.|Verified listings;Video tours;Flatmate matching;Protected deposits|phone|students and young renters
+landing|Quillbook|a writing app|Write the book. We'll handle the rest.|A calm editor with chapters, research notes and export to print and e-book.|Distraction-free editor;Chapters and scenes;Research board;Export to EPUB and PDF|cards|authors
+landing|Gridpower|solar energy for homes|Power that doesn't go off.|Home solar with batteries, installed in a day and paid for in monthly instalments.|Installed in a day;Battery backup;Pay monthly;Live energy app|chart|homeowners
+landing|Kidsroute|school transport tracking|Know exactly when the school bus arrives.|Live bus tracking and pick-up alerts for parents, with attendance for schools.|Live bus location;Pick-up and drop-off alerts;Attendance records;Driver contacts|map|schools and parents
+landing|Pantry|a meal-kit service|Dinner, sorted in 30 minutes.|Fresh ingredients and step-by-step recipes delivered to your door every week.|Weekly menu of 20 recipes;Pre-portioned ingredients;Skip or pause anytime;Family boxes|cards|busy households
+landing|Vaultbox|cloud backup|Every file, safe forever.|Automatic, encrypted backup for computers and phones, with one-click restore.|Automatic backups;End-to-end encryption;Version history;Restore in one click|code|small businesses
+landing|Coachcall|online coaching|Coaching that fits in your lunch break.|Book certified coaches for career, leadership and wellbeing — 30-minute video sessions.|Certified coaches;30-minute sessions;Goal tracking;Team plans|calendar|professionals
+landing|Petpal|pet care booking|Happy pets while you're away.|Trusted sitters, walkers and vets on call, booked and paid in the app.|Vetted sitters and walkers;Photo updates;Vet on call;Insurance included|phone|pet owners
+landing|Signalboard|team status pages|Tell customers before they ask.|Hosted status pages with incident updates, subscriber alerts and uptime history.|Hosted status page;Incident updates;E-mail and SMS alerts;Uptime history|chart|software companies
+landing|Formloom|an online form builder|Forms people actually finish.|Conversational forms with logic, payments and integrations — no code needed.|Conversational layout;Conditional logic;Collect payments;Zapier and Sheets|cards|marketers and operations teams
+landing|Chatnest|customer messaging|Every conversation in one inbox.|WhatsApp, Instagram, e-mail and website chat in a shared inbox for your whole team.|Shared team inbox;WhatsApp Business;Saved replies;Customer history|chat|customer-facing teams
+landing|Brightboard|an online whiteboard|Think together, anywhere.|An infinite canvas with sticky notes, templates and live cursors for remote teams.|Infinite canvas;Templates for every meeting;Live collaboration;Voting and timers|cards|remote teams
+landing|Courtside|sports club booking|Book a court in three taps.|Court booking, memberships and coaching sessions for tennis and padel clubs.|Instant court booking;Memberships;Coaching sessions;Leagues and ladders|calendar|sports clubs
+# site|business type|in-demo brand|tagline|primary section (menu, rooms, services, listings, schedule, gallery, donate, rsvp, programs, cars, tours, classes)|primary items Title=detail|extra sections
+site|restaurant|Mama Kitchen|Swahili coast cooking, slow and generous.|menu|Pilau ya nyama=KES 950;Fish in coconut=KES 1,450;Chicken biryani=KES 1,150;Mandazi & chai=KES 350;Grilled octopus=KES 1,650;Mango sorbet=KES 450|gallery,testimonials,contact
+site|boutique hotel|Saffron House|Twelve rooms by the ocean in Watamu.|rooms|Garden room=KES 14,000 / night;Ocean suite=KES 26,000 / night;Family villa=KES 38,000 / night;Rooftop loft=KES 22,000 / night|gallery,faq,contact
+site|dental clinic|Brightsmile Dental|Gentle dentistry for the whole family.|services|Check-up & clean=From KES 3,500;Whitening=From KES 18,000;Fillings=From KES 4,500;Braces & aligners=Consultation free;Children's dentistry=From KES 2,500;Emergency care=Same day|team,testimonials,contact
+site|law firm|Mwangi & Partners|Clear advice for businesses and families.|services|Corporate & commercial=Contracts, M&A, governance;Property & conveyancing=Buying, selling, leases;Employment=Contracts and disputes;Family law=Divorce, custody, succession;Litigation=Courts and arbitration|team,stats,contact
+site|gym|Ironclad Fitness|Strength, conditioning and a crew that shows up.|classes|Strength 101=Mon & Wed 6:30;Boxing=Tue & Thu 18:00;HIIT 30=Daily 12:30;Mobility=Sat 9:00;Spin=Fri 18:30|pricing,team,contact
+site|photography studio|Lightroom Studio|Portraits and weddings with natural light.|gallery|Weddings=12 stories;Portraits=48 sessions;Families=30 sessions;Brands=16 campaigns|pricing,testimonials,contact
+site|non-profit|Clean Water Collective|Safe water for every village by 2030.|donate|Wells drilled=142;People served=48,000;Villages=86;Volunteers=1,200|stats,team,contact
+site|church|Grace Hill Church|A home for everyone, every Sunday.|schedule|Sunday first service=8:00;Sunday second service=10:30;Youth night=Friday 18:00;Bible study=Wednesday 18:30;Prayer meeting=Tuesday 6:00|team,gallery,contact
+site|wedding|Amina & Tunde|We're getting married — and you're invited.|rsvp|Ceremony=Saturday 14 Feb, 14:00;Reception=From 18:00;Venue=Ngong Hills Gardens;Dress code=Garden formal|gallery,faq
+site|tech conference|Savannah Dev Summit|Two days of talks, workshops and builders.|schedule|Opening keynote=09:00;Scaling payments=10:30;Design systems at scale=11:30;Lunch & demos=13:00;Fireside chat=15:00;Afterparty=19:00|team,pricing,faq
+site|real estate agency|Keyhaven Homes|Homes in Nairobi, found faster.|listings|3-bed apartment, Kilimani=KES 18.5M;4-bed townhouse, Lavington=KES 42M;Studio, Westlands=KES 45,000 / month;Plot, Kitengela=KES 3.2M;Penthouse, Riverside=KES 68M;2-bed, Ruaka=KES 38,000 / month|testimonials,team,contact
+site|architecture studio|Formline Architects|Buildings that breathe.|gallery|Hill house=Residential, 2025;Market hall=Civic, 2024;School campus=Education, 2026;Office pavilion=Commercial, 2023|team,stats,contact
+site|bakery|Crumb & Co.|Bread baked before sunrise.|menu|Sourdough loaf=KES 600;Butter croissant=KES 250;Cinnamon roll=KES 280;Banana bread=KES 450;Custom cakes=From KES 3,500;Coffee=KES 220|gallery,testimonials,contact
+site|coworking space|Hive Workspace|Desks, rooms and good coffee in Westlands.|services|Hot desk=KES 1,500 / day;Dedicated desk=KES 18,000 / month;Private office=From KES 60,000 / month;Meeting rooms=KES 2,000 / hour;Virtual office=KES 6,000 / month|gallery,faq,contact
+site|car rental|Roadtrip Rentals|Self-drive and chauffeured cars across Kenya.|cars|Toyota Axio=KES 4,500 / day;Rav4=KES 7,500 / day;Land Cruiser=KES 18,000 / day;Noah van=KES 8,000 / day|faq,testimonials,contact
+site|safari tour company|Mara Trails|Small-group safaris, done properly.|tours|Maasai Mara, 3 days=From $680;Amboseli & Tsavo, 5 days=From $1,150;Great Migration, 4 days=From $980;Diani beach add-on=From $320|gallery,testimonials,contact
+site|beauty salon|Velvet Salon|Hair, nails and calm in Kilimani.|services|Silk press=KES 3,500;Knotless braids=From KES 6,000;Gel manicure=KES 1,800;Facial=KES 4,500;Bridal package=From KES 25,000|team,gallery,contact
+site|yoga studio|Still Point Yoga|Breathe, move, rest.|classes|Vinyasa flow=Mon, Wed, Fri 7:00;Yin=Tue 18:30;Beginners=Sat 9:00;Prenatal=Thu 17:30;Meditation=Sun 8:00|pricing,team,contact
+site|veterinary clinic|Paws & Hooves Vets|Care for pets and farm animals.|services|Vaccinations=From KES 1,500;Surgery=Consultation first;Dental care=From KES 4,000;Farm visits=Booked by phone;Grooming=From KES 1,200;Emergency=24 hours|team,faq,contact
+site|podcast|Founder Hours|Honest conversations with African founders.|gallery|Ep 52 · Raising in a downturn=58 min;Ep 51 · Hiring the first ten=44 min;Ep 50 · Pricing for Africa=51 min;Ep 49 · Exits=63 min|stats,testimonials,contact
+site|music band|The Rift Sound|Afro-jazz from Nairobi.|schedule|Alchemist, Nairobi=Fri 12 Dec;Kilifi New Year=Mon 29 Dec;Sondeka Festival=Sat 17 Jan;Blankets & Wine=Sun 1 Feb|gallery,stats,contact
+site|author website|Njeri Kamau|Novels about families, cities and second chances.|gallery|The Long Rains=Novel, 2025;Matatu Mornings=Stories, 2023;Salt & Honey=Novel, 2021;The Cartographer=Novella, 2019|testimonials,faq,contact
+site|consulting firm|Northbridge Advisory|Strategy and operations for growing companies.|services|Growth strategy=Market entry and pricing;Operations=Process and cost;Finance=Fundraising readiness;People=Org design and hiring|stats,team,contact
+site|accounting firm|Ledgerpoint Accountants|Books, tax and payroll, handled.|services|Bookkeeping=From KES 15,000 / month;Tax returns=From KES 8,000;Payroll=From KES 300 / employee;Audit support=Quoted;Company setup=From KES 25,000|team,faq,contact
+site|daycare|Little Acorns Daycare|A safe, joyful place to grow.|programs|Infants=6–18 months;Toddlers=18 months–3 years;Preschool=3–5 years;After-school=5–10 years|gallery,faq,contact
+site|organic farm|Greenhill Farm|Vegetables, eggs and honey from our hills.|menu|Veg box=KES 1,800 / week;Free-range eggs=KES 600 / tray;Raw honey=KES 900 / jar;Avocados=KES 50 each;Farm visit=KES 500|gallery,testimonials,contact
+site|florist|Petal & Stem|Flowers for every moment.|gallery|Bouquets=From KES 2,500;Weddings=Quoted;Events=Quoted;Subscriptions=KES 6,000 / month|pricing,testimonials,contact
+site|museum|Coastline Museum|Stories of the Swahili coast.|schedule|Permanent gallery=Daily 9:00–17:00;Dhow-building workshop=Saturdays 10:00;Night at the museum=Last Friday 18:00;School tours=Weekdays by booking|gallery,pricing,contact
+site|driving school|Steady Wheels Driving School|Learn to drive with patient instructors.|programs|Class B manual=KES 22,000;Class B automatic=KES 26,000;Refresher lessons=KES 2,000 / hour;Motorbike=KES 12,000|stats,faq,contact
+site|private school|Crestview Academy|Curious minds, kind hearts.|programs|Early years=Ages 3–5;Primary=Grades 1–6;Junior secondary=Grades 7–9;Boarding=From Grade 4|stats,gallery,contact
+site|interior design studio|Nest Interiors|Homes that feel like you.|gallery|Karen residence=Full home, 2025;Lavington flat=Living & kitchen, 2025;Café Uzuri=Hospitality, 2024;Riverside office=Workplace, 2024|pricing,testimonials,contact
+site|cleaning company|Sparkle Pro Cleaners|Spotless homes and offices.|services|Standard home clean=From KES 3,500;Deep clean=From KES 9,000;Office contract=Quoted;Move-out clean=From KES 12,000;Carpet cleaning=KES 300 / m²|pricing,faq,contact
+site|personal portfolio|Daniel Otieno|Product designer building calm software.|gallery|Mobile banking app=Lead designer, 2025;Clinic booking=UX & UI, 2024;Logistics dashboard=Design system, 2024;Farm app=Research & UI, 2023|stats,testimonials,contact
+site|travel blog|Roam East Africa|Slow travel, local food, long roads.|gallery|Lamu in three days=Kenya;Gorillas on a budget=Uganda;Zanzibar off-season=Tanzania;Lake Kivu by bike=Rwanda|stats,faq,contact
+# shop|in-demo brand|what it sells|four categories|products Name=price|currency
+shop|Roastery|coffee roaster|Single origin,Blends,Equipment,Gifts|Nyeri AA=1450;Kirinyaga peaberry=1650;Morning blend=1100;Espresso dark=1200;Pour-over kit=4800;French press=3600;Gift box=5200;Cold brew pack=900|KES
+shop|Stride|sneaker store|Running,Lifestyle,Court,Kids|Pacer One=129;Cloud Runner=149;Court Classic=99;Street Low=89;Trail Grip=159;Junior Dash=59;Retro High=119;Slip Knit=79|$
+shop|Leafy|plant shop|Indoor plants,Outdoor,Pots,Care|Monstera=2800;Snake plant=1500;Fiddle-leaf fig=3800;Pothos=900;Terracotta pot=1200;Self-watering pot=2400;Plant food=650;Pruning set=1800|KES
+shop|Pageturn|independent bookshop|Fiction,African writers,Children,Non-fiction|The Long Rains=1800;River Songs=1500;Coastline Tales=1200;Little Lion=900;Startup Africa=2400;Kitchen Stories=2100;The Cartographer=1600;Stars Over Lamu=1400|KES
+shop|Glowskin|skincare brand|Cleansers,Serums,Moisturisers,Sets|Shea cleanser=1900;Vitamin C serum=3400;Baobab oil=2600;Night cream=3100;SPF 50 fluid=2800;Clay mask=2200;Travel set=4800;Lip balm=650|KES
+shop|Hearthwood|furniture store|Living,Dining,Bedroom,Office|Lounge chair=48000;Oak dining table=96000;Bench=22000;Bed frame=74000;Bookshelf=36000;Desk=42000;Side table=14000;Rug=28000|KES
+shop|Spoke|bicycle shop|City bikes,Mountain,Kids,Accessories|Commuter 7=520;Trail 29er=1280;Folding bike=690;Kids 20 inch=240;Helmet=79;Lights set=45;Lock=39;Pannier=69|$
+shop|Leafwell Tea|tea shop|Black tea,Green tea,Herbal,Accessories|Highland black=650;Purple tea=1200;Ginger lemongrass=550;Hibiscus=500;Chai masala blend=700;Glass teapot=2400;Infuser=600;Tasting set=2800|KES
+shop|Gadgetry|phone accessories|Cases,Chargers,Audio,Power banks|Clear case=1200;Leather case=2600;Fast charger 30W=2200;Car charger=1500;Wireless earbuds=6500;Neckband=2800;Power bank 20k=4200;Cable pack=900|KES
+shop|Adorn|handmade jewellery|Earrings,Necklaces,Bracelets,Rings|Brass hoops=1800;Beaded drops=1200;Maasai collar=4500;Pendant chain=2600;Cuff=2200;Stacking bangles=1600;Signet ring=3200;Gift wrap=300|KES
+shop|Tinytoys|toy store|Baby,Puzzles,Outdoor,Wooden toys|Stacking rings=1400;Animal puzzle=1200;Kite=900;Balance bike=8500;Wooden train=3600;Doll house=12000;Building blocks=2800;Sand set=1100|KES
+shop|Pawsome|pet supplies|Dogs,Cats,Food,Toys|Dog bed=5600;Cat tree=8800;Kibble 10kg=6400;Leash=1400;Scratch post=2600;Chew toy=700;Water fountain=4200;Grooming kit=2400|KES
+shop|Inkwell|stationery shop|Notebooks,Pens,Desk,Planners|Dot notebook=900;Leather journal=2800;Fountain pen=3400;Gel pens set=600;Desk organiser=1800;2027 planner=1600;Washi tape=350;Sticky notes=250|KES
+shop|Basecamp|outdoor gear|Tents,Backpacks,Clothing,Cooking|2-person tent=189;Trekking pack 45L=129;Rain jacket=99;Fleece=59;Camp stove=49;Headlamp=29;Sleeping bag=89;Water filter=39|$
+shop|Groove Records|vinyl record store|Jazz,Afrobeat,Benga,Turntables|Nairobi Nights LP=3800;Lagos Grooves LP=4200;Benga Classics LP=3600;Cape Jazz LP=4000;Rumba Gold LP=3400;Turntable=28000;Speakers=36000;Cleaning kit=1800|KES
+shop|Ember & Wick|candle studio|Candles,Diffusers,Gift sets,Matches|Cedar candle=1800;Coconut candle=1600;Lemongrass diffuser=2400;Oud candle=2200;Trio gift set=4800;Travel tin=900;Match jar=600;Wick trimmer=800|KES
+shop|Kitenge Co.|African print fabrics|Fabrics,Dresses,Shirts,Bags|Wax print 6 yards=3200;Kitenge dress=4800;Ankara shirt=3600;Tote bag=1800;Head wrap=900;Kikoy=1500;Bomber jacket=6400;Clutch=1600|KES
+shop|Spicebox|spice merchant|Spice blends,Whole spices,Chillies,Gift boxes|Pilau masala=450;Garam masala=500;Cloves=600;Cardamom=900;Peri-peri=550;Berbere=650;Gift box=2800;Saffron=2400|KES
+shop|Frame & Wall|art prints|Prints,Posters,Frames,Originals|Savanna dusk print=3200;Lamu door poster=1800;City map print=2600;Abstract no. 4=4800;Oak frame A3=2400;Black frame A2=3000;Original canvas=28000;Mini prints set=2200|KES
+shop|Brewcraft|home-brewing supplies|Kits,Ingredients,Equipment,Bottles|Starter kit=8400;Pale ale kit=3600;Malt 5kg=2200;Hops pack=1400;Fermenter=4800;Hydrometer=1200;Bottles 24=2400;Caps 100=600|KES
+# mobile|in-demo brand|what the app does|three screens (home, detail, booking, wallet, stats, chat, player, map, profile, checkout, feed, tracker)|items Title=detail
+mobile|Ridely|ride-hailing|map,booking,wallet|Westlands → CBD=KES 420;Kilimani → JKIA=KES 1,850;Karen → Junction=KES 380;Ruaka → Village Market=KES 560
+mobile|Chakula|food delivery|home,checkout,tracker|Swahili Plate=Pilau & kachumbari · KES 750;Burger Lab=Smash burger · KES 950;Green Bowl=Avocado salad · KES 680;Pizza Corner=Margherita · KES 1,100
+mobile|Kibubu Wallet|mobile wallet|wallet,stats,feed|Sent to Wanjiru=-KES 2,500;Salary=+KES 84,000;KPLC tokens=-KES 1,000;Naivas=-KES 3,240
+mobile|Trainwell|workout tracking|home,tracker,stats|Push day=45 min · 6 exercises;Leg day=50 min · 5 exercises;Core blast=20 min · 8 exercises;Mobility=15 min · 6 exercises
+mobile|Sleepnest|sleep and meditation|player,home,stats|Rain on the roof=Sleep sound · 45 min;Body scan=Meditation · 12 min;Ocean breath=Breathing · 6 min;Story: The lighthouse=Sleep story · 28 min
+mobile|Shambani|farm records|home,detail,stats|North block=Maize · planted 12 Mar;River plot=Beans · planted 20 Mar;Greenhouse=Tomatoes · harvest soon;Hill terrace=Tea · picking weekly
+mobile|Medicall|doctor appointments|home,booking,chat|Dr Amina Hassan=General practice · 4.9;Dr Kiprop Chebet=Paediatrics · 4.8;Dr Leah Novak=Dermatology · 4.9;Dr Omar Ali=Cardiology · 4.7
+mobile|Shopspot|fashion shopping|feed,detail,checkout|Linen shirt=KES 3,200;Kitenge dress=KES 4,800;Canvas sneakers=KES 5,600;Woven tote=KES 2,400
+mobile|Studybuddy|student planner|home,tracker,profile|Calculus assignment=Due Thu;Chemistry lab report=Due Fri;History essay=Due Mon;Group project=Meeting Wed 16:00
+mobile|Tunewave|music streaming|player,feed,profile|Nairobi Nights=The Rift Sound;Coastline=Zawadi;Highway Home=Benga Republic;Sunday Morning=Lumo Quartet
+mobile|Rentsafe|house hunting|feed,detail,map|2-bed, Kilimani=KES 65,000 / month;Studio, Westlands=KES 38,000 / month;3-bed, Lavington=KES 120,000 / month;1-bed, Ruaka=KES 28,000 / month
+mobile|Chamaa|savings group (chama)|home,wallet,chat|Monthly contribution=KES 5,000 · due 5th;Loan pool=KES 240,000;Next payout=Wanjiru · March;Meeting=Sat 10:00
+mobile|Busline|bus ticket booking|booking,detail,wallet|Nairobi → Mombasa=08:00 · KES 1,600;Nairobi → Kisumu=21:00 · KES 1,500;Nairobi → Eldoret=07:30 · KES 1,300;Mombasa → Malindi=10:00 · KES 700
+mobile|Glowbook|beauty booking|home,booking,profile|Silk press=Velvet Salon · KES 3,500;Gel manicure=Nail Bar · KES 1,800;Facial=Glow Spa · KES 4,500;Braids=Crown Studio · KES 6,000
+mobile|Waterwise|water usage tracker|stats,tracker,profile|Today=142 litres;This week=980 litres;Shower=38%;Kitchen=24%
+mobile|Kidsclub|school parent app|feed,home,chat|Sports day=Friday 9:00;Fees reminder=Term 1 balance;Homework=Maths page 42;Trip consent=Museum visit
+mobile|Parkit|parking finder|map,booking,wallet|Sarit Centre=KES 100 / hour;Village Market=KES 150 / hour;CBD garage=KES 80 / hour;Two Rivers=Free 2 hours
+mobile|Tickmark|habit tracker|tracker,stats,profile|Drink water=8 glasses;Read=20 minutes;Walk=8,000 steps;No phone after 22:00=Daily
+mobile|Gigboard|freelance jobs|feed,detail,chat|Logo design=KES 15,000 · 3 days;Mobile app fix=KES 40,000 · 1 week;Copywriting=KES 8,000 · 2 days;Bookkeeping=KES 12,000 / month
+mobile|Matchday|football scores|feed,detail,stats|Gor Mahia 2–1 AFC Leopards=Full time;Tusker 0–0 Bandari=Half time;Kakamega Homeboyz 1–3 Shabana=Full time;Police 2–2 Ulinzi=78'
+mobile|Pillpal|medication reminders|home,tracker,profile|Metformin 500mg=08:00 · with food;Vitamin D=09:00;Amlodipine 5mg=20:00;Inhaler=As needed
+mobile|Tripnest|hotel booking|feed,detail,checkout|Saffron House, Watamu=KES 14,000 / night;Lakeview Lodge, Naivasha=KES 11,500 / night;Mara Camp=KES 32,000 / night;City Loft, Nairobi=KES 8,500 / night
+mobile|Cookbook|recipes|feed,detail,player|Coconut bean stew=35 min;Chapati=20 min;Mango chia pudding=10 min;Pilau=50 min
+mobile|Fieldforce|field sales visits|map,home,tracker|Hilltop Duka=Visit 9:00;Kona Mini-mart=Visit 10:30;Riverside Store=Visit 12:00;Mama Njeri Shop=Visit 14:00
+# kit|in-demo brand|what the SaaS does|main record type|three plan prices (USD)
+kit|Invoxa|invoicing and payments|invoice|0,19,49
+kit|Peoplehub|HR and payroll|employee|0,29,79
+kit|Classly|online school portal|student|0,15,39
+kit|Carely|clinic management|patient|0,39,99
+kit|Routely|delivery management|delivery|0,25,69
+kit|Rentory|property management|tenant|0,19,59
+kit|Ticketa|event ticketing|ticket|0,29,89
+kit|Learnloop|online courses (LMS)|course|0,19,49
+kit|Dealdesk|sales CRM|deal|0,29,79
+kit|Stockly|inventory for shops|product|0,15,45

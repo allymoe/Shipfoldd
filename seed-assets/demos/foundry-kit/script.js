@@ -1,0 +1,2 @@
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.dataset.p===b.dataset.v))});
+const sp=document.getElementById("spark");for(let i=0;i<30;i++){const h=30+Math.round(60*Math.abs(Math.sin(i*.45))+i*1.5);sp.insertAdjacentHTML("beforeend",`<i style="height:${h}px"></i>`)}

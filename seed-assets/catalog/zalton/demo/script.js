@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);$("#eye").onclick=()=>{const p=$("#pass");p.type=p.type==="password"?"text":"password"};$("#f").onsubmit=e=>{e.preventDefault();const a=isEmail($("#email").value),b=$("#pass").value.length>=8;$("#e1").textContent=a?"":"Enter a valid e-mail address.";$("#e2").textContent=b?"":"Your password has at least 8 characters.";$("#ok").textContent=a&&b?"Signed in ✓":""};

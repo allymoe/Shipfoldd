@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Thallar — A three-step sign-up with a progress bar and per-step validation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<form class="auth" id="f" novalidate><div class="bar"><i id="bar"></i></div><p class="sub" id="lbl">Step 1 of 3 · Account</p><section class="st on"><label class="f"><span>E-mail</span><input id="email" type="email" ></label><label class="f"><span>Password (8+ characters)</span><input id="pass" type="password" ></label></section><section class="st"><label class="f"><span>Full name</span><input id="name" type="text" ></label><label class="f"><span>Role</span><select id="role"><option>Founder</option><option>Designer</option><option>Developer</option></select></label></section><section class="st"><div class="plans"><label class="pl"><input type="radio" name="plan" value="Free" ><span><b>Free</b><small>$0</small></span></label><label class="pl"><input type="radio" name="plan" value="Pro" checked><span><b>Pro</b><small>$12/mo</small></span></label><label class="pl"><input type="radio" name="plan" value="Team" ><span><b>Team</b><small>$29/mo</small></span></label></div><p class="sub" id="sum"></p></section><p class="err" id="err"></p><div class="row2"><button type="button" class="link" id="back">Back</button><button class="go" id="next">Next</button></div></form>
+<script src="script.js"></script>
+</body>
+</html>

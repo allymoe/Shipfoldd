@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Wholesale distributor CRM dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-rail">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">WD</span><b>Wholesale distributor CRM</b></div>
+  <nav><a href="#" class="on" data-icon="O"><span>Outlets</span></a><a href="#" class="" data-icon="O"><span>Orders</span></a><a href="#" class="" data-icon="R"><span>Routes</span></a><a href="#" class="" data-icon="S"><span>Stock</span></a><a href="#" class="" data-icon="T"><span>Targets</span></a></nav>
+  <div class="me"><span class="avatar">KN</span><div><b>Otieno Hassan</b><small>Sales reps</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Outlets</h1><p>Wholesale distributor CRM · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Orders per day</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Orders per day chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Sales by route</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Outlets</h2><input id="q" placeholder="Search…" aria-label="Search Outlets"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

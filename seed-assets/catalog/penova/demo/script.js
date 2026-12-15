@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const W=["","Terrible","Poor","Okay","Good","Excellent"];document.querySelector(".stars").style.flexDirection="row-reverse";const st=document.querySelector(".stars");[...st.children].reverse().forEach(c=>st.appendChild(c));document.querySelectorAll(".stars input").forEach(i=>i.onchange=()=>{const v=+i.value;$("#lbl").textContent=v+" / 5 · "+W[v];$("#why").hidden=v>3;$("#send").disabled=false});$("#f").onsubmit=e=>{e.preventDefault();$("#ok").textContent="Thanks for the feedback ✓"};

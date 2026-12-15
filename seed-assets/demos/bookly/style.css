@@ -1,0 +1,12 @@
+*{box-sizing:border-box;margin:0}body{font:14px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f6efe8;min-height:100vh;display:grid;place-items:center;padding:30px;color:#2a1d17}
+.stage{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}.phone{width:320px;height:660px;border-radius:44px;background:#1b1412;padding:12px;box-shadow:0 30px 60px -30px rgba(42,29,23,.6)}
+.screen{background:#fffaf6;border-radius:34px;height:100%;padding:28px 18px 0;overflow:hidden;position:relative;display:flex;flex-direction:column;gap:12px}
+header p{color:#9a8378}h1{font-size:24px;line-height:1.15;letter-spacing:-.02em}.search{background:#f3e9e2;border-radius:14px;padding:12px;color:#9a8378}
+.chips{display:flex;gap:6px}.chips b{padding:6px 12px;border-radius:99px;background:#f3e9e2;font-size:12.5px}.chips .on{background:#2a1d17;color:#fff}h2{font-size:15px;margin-top:4px}
+.shop{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.04)}.shop .img{width:56px;height:56px;border-radius:12px;background:var(--c)}.shop span{display:block;color:#9a8378;font-size:12.5px}
+.tab{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:14px 10px 22px;background:#fff;border-top:1px solid #f0e4dc;font-size:12px;color:#9a8378}.tab .on{color:#d2603a}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:18px}.hd b{font-size:15px}.banner{height:120px;border-radius:18px;background:linear-gradient(135deg,#f3b8a6,#d2603a)}
+.days{display:flex;gap:6px}.days button,.times button{border:0;background:#f3e9e2;border-radius:12px;font:inherit;cursor:pointer;transition:all .2s}.days button{flex:1;padding:8px 0;display:grid}.days small{font-size:11px;color:#9a8378}
+.days .on,.times .on{background:#2a1d17;color:#fff}.days .on small{color:#f3e9e2}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.times button{padding:9px 0}.times button:disabled{opacity:.35;text-decoration:line-through}
+.sum{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#fff;margin:auto -18px 0;padding:14px 18px 22px;border-top:1px solid #f0e4dc}.sum small{display:block;color:#9a8378}
+.sum button{background:#d2603a;color:#fff;border:0;border-radius:14px;padding:12px 22px;font-weight:700;cursor:pointer}

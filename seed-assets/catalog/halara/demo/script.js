@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);$("#f").onsubmit=e=>{e.preventDefault();if(!isEmail($("#email").value)||!$("#pass").value){$("#err").textContent="Enter your e-mail and password.";return}$("#err").textContent="";const g=$("#go");g.classList.add("load");g.disabled=true;setTimeout(()=>{g.classList.remove("load");g.disabled=false;g.textContent="Signed in ✓";$("#ok").textContent="Welcome back!"},900)};

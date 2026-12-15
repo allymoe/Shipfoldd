@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const isEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);$("#send").onclick=()=>{const v=$("#email").value.trim();if(!isEmail(v)){$("#err").textContent="Enter a valid e-mail address.";return}$("#to").textContent=v;$("#s1").hidden=true;$("#s2").hidden=false};$("#diff").onclick=()=>{$("#s2").hidden=true;$("#s1").hidden=false};$("#again").onclick=e=>{const b=e.target;b.disabled=true;b.textContent="Sent again ✓";setTimeout(()=>{b.disabled=false;b.textContent="Resend link"},4000)};

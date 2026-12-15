@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Drainana — Progress indicators: striped bar, circular ring, step dots and a page-top bar</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="topbar" id="top"></div><div class="pp"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="fill"></i></div><div class="row"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" id="arc" pathLength="100"/><text x="60" y="68" text-anchor="middle" id="pct">0%</text></svg><ol class="steps" id="steps"><li></li><li></li><li></li><li></li><li></li></ol></div><input type="range" id="v" min="0" max="100" value="0" aria-label="Progress"><button class="go" id="sim">Simulate upload</button></div>
+<script src="script.js"></script>
+</body>
+</html>

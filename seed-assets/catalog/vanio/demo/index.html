@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Vanio — A slide-over filter drawer with live result count and reset</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="center"><button class="go" id="open">Filters</button><p class="sub" id="res">Showing all 240 products</p></div><div class="scrim" id="scrim"></div><aside class="dr" id="dr" aria-label="Filters"><h3>Filters</h3><label class="f"><span>Max price: <b id="pv">$200</b></span><input type="range" id="price" min="10" max="200" value="200"></label><fieldset><legend>Rating</legend><label><input type="radio" name="r" value="4"> 4★ & up</label><label><input type="radio" name="r" value="3"> 3★ & up</label><label><input type="radio" name="r" value="2"> 2★ & up</label></fieldset><fieldset><legend>Category</legend><label><input type="checkbox" value="Shoes" class="cat"> Shoes</label><label><input type="checkbox" value="Bags" class="cat"> Bags</label><label><input type="checkbox" value="Watches" class="cat"> Watches</label><label><input type="checkbox" value="Hats" class="cat"> Hats</label></fieldset><div class="row2"><button class="link" id="reset">Reset</button><button class="go" id="show">Show 240 results</button></div></aside>
+<script src="script.js"></script>
+</body>
+</html>

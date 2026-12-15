@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Hospital bed management dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-topnav">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">HB</span><b>Hospital bed management</b></div>
+  <nav><a href="#" class="on" data-icon="B"><span>Beds</span></a><a href="#" class="" data-icon="A"><span>Admissions</span></a><a href="#" class="" data-icon="D"><span>Discharges</span></a><a href="#" class="" data-icon="W"><span>Wards</span></a><a href="#" class="" data-icon="S"><span>Staff</span></a></nav>
+  <div class="me"><span class="avatar">FT</span><div><b>Omar Okafor</b><small>Ward managers</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Beds</h1><p>Hospital bed management · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Admissions vs discharges</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Admissions vs discharges chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Occupancy by ward</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Admissions</h2><input id="q" placeholder="Search…" aria-label="Search Admissions"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

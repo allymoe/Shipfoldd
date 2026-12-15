@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+function need(){return +$("#cc").selectedOptions[0].dataset.n}function fmt(){let d=$("#num").value.replace(/\D/g,"").replace(/^0/,"").slice(0,need());$("#num").value=d.replace(/(\d{3})(?=\d)/g,"$1 ");$("#hint").textContent=need()+" digits after the country code · "+d.length+"/"+need();$("#go").disabled=d.length!==need()}$("#num").oninput=fmt;$("#cc").onchange=fmt;$("#f").onsubmit=e=>{e.preventDefault();$("#ok").textContent="Code sent to +"+$("#cc").value+" "+$("#num").value+" ✓"};

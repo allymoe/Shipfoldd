@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const n=$("#needle"),h=$("#home");["mouseenter","focus"].forEach(e=>h.addEventListener(e,()=>n.classList.add("home")));["mouseleave","blur"].forEach(e=>h.addEventListener(e,()=>n.classList.remove("home")));document.querySelector(".sr").onsubmit=e=>{e.preventDefault();e.target.querySelector("input").value="";e.target.querySelector("input").placeholder="Searching… (connect to your site search)"};

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Tremis — A two-step password reset: request a link, then set a new password with matching check</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="auth"><nav class="seg"><button class="on" data-s="1">1 · Request</button><button data-s="2">2 · New password</button></nav><section id="p1"><label class="f"><span>Account e-mail</span><input id="email" type="email" ></label><button class="go" id="req">Send reset link</button><p class="ok" id="ok1"></p></section><section id="p2" hidden><label class="f"><span>New password</span><input id="n1" type="password" ></label><div class="bar"><i id="bar"></i></div><label class="f"><span>Confirm password</span><input id="n2" type="password" ></label><p class="err" id="err"></p><button class="go" id="set">Save password</button><p class="ok" id="ok2"></p></section></div>
+<script src="script.js"></script>
+</body>
+</html>

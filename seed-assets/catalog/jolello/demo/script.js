@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+$("#diff").onchange=e=>document.querySelectorAll("tbody tr").forEach(r=>r.hidden=e.target.checked&&r.dataset.same==="true");document.querySelectorAll(".tip").forEach(t=>{const show=()=>{const r=t.getBoundingClientRect();const b=$("#bubble");b.textContent=t.dataset.tip;b.hidden=false;b.style.left=r.right+8+"px";b.style.top=r.top-4+"px"};t.onmouseenter=show;t.onfocus=show;t.onclick=show;t.onmouseleave=t.onblur=()=>$("#bubble").hidden=true});

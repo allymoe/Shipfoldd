@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Draston — A two-factor setup screen: scan, confirm a code, save recovery codes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="auth"><h2>Turn on two-factor sign-in</h2><ol class="tf"><li><b>Scan this code</b> with Google Authenticator, Authy or 1Password.<svg viewBox="0 0 29 29" class="qr" id="qr"></svg><small class="sub">Or enter: JBSW Y3DP EHPK 3PXP</small></li><li><b>Enter the 6-digit code</b><div class="row2"><input id="code" inputmode="numeric" maxlength="6" placeholder="246810" aria-label="Authenticator code"><button class="go" id="verify">Verify</button></div><p class="err" id="err"></p></li><li class="lock" id="rec"><b>Save your recovery codes</b><pre id="codes"></pre><div class="row2"><button class="link" id="copy">Copy codes</button><button class="link" id="dl">Download .txt</button></div><p class="ok" id="ok" role="status"></p></li></ol></div>
+<script src="script.js"></script>
+</body>
+</html>

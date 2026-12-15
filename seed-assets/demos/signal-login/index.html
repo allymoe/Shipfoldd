@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal — sign-in screen</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <form id="f" novalidate>
+    <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>Sign in to Signal</h1>
+    <p class="sub">The bars fill up as your password gets stronger.</p>
+    <label>E-mail<input type="email" required autocomplete="email" placeholder="you@company.com"></label>
+    <label>Password<input id="pw" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+    <p id="hint" aria-live="polite">Use 10+ characters with a number.</p>
+    <button>Sign in</button>
+    <a href="#">Forgot password?</a>
+  </form>
+</main>
+<script src="script.js"></script>
+</body></html>

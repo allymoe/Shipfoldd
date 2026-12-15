@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Workspace booking dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-rail">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">WB</span><b>Workspace booking</b></div>
+  <nav><a href="#" class="on" data-icon="D"><span>Desks</span></a><a href="#" class="" data-icon="R"><span>Rooms</span></a><a href="#" class="" data-icon="P"><span>People</span></a><a href="#" class="" data-icon="V"><span>Visitors</span></a><a href="#" class="" data-icon="R"><span>Reports</span></a></nav>
+  <div class="me"><span class="avatar">AM</span><div><b>Kiprop Dubois</b><small>Office managers</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Desks</h1><p>Workspace booking · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Occupancy by hour</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Occupancy by hour chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Office events</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Room bookings</h2><input id="q" placeholder="Search…" aria-label="Search Room bookings"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

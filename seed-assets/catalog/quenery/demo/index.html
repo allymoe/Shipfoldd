@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Partner channel CRM dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-rail">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">PC</span><b>Partner channel CRM</b></div>
+  <nav><a href="#" class="on" data-icon="P"><span>Partners</span></a><a href="#" class="" data-icon="D"><span>Deals</span></a><a href="#" class="" data-icon="E"><span>Enablement</span></a><a href="#" class="" data-icon="M"><span>MDF</span></a><a href="#" class="" data-icon="P"><span>Payouts</span></a></nav>
+  <div class="me"><span class="avatar">SN</span><div><b>Rafael Ibrahim</b><small>Channel managers</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Partners</h1><p>Partner channel CRM · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Partner revenue</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Partner revenue chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Revenue by region</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Partners</h2><input id="q" placeholder="Search…" aria-label="Search Partners"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

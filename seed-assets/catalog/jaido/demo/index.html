@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Investment portfolio dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-sidebar">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">IP</span><b>Investment portfolio</b></div>
+  <nav><a href="#" class="on" data-icon="P"><span>Portfolio</span></a><a href="#" class="" data-icon="H"><span>Holdings</span></a><a href="#" class="" data-icon="P"><span>Performance</span></a><a href="#" class="" data-icon="D"><span>Dividends</span></a><a href="#" class="" data-icon="R"><span>Research</span></a></nav>
+  <div class="me"><span class="avatar">HK</span><div><b>Imani Kariuki</b><small>Investors</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Portfolio</h1><p>Investment portfolio · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Portfolio value</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Portfolio value chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Allocation</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Holdings</h2><input id="q" placeholder="Search…" aria-label="Search Holdings"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

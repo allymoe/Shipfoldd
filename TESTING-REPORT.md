@@ -1,12 +1,19 @@
 # Testing report
 
-**Date:** 15 December 2026 · **Build:** Next.js 16.5 production build (`next build` + `next start`) · **Database:** PostgreSQL 16 · **Browser:** Google Chrome (Playwright 1.66)
+**Date:** 16 December 2026 (re-run after the catalogue work) · **Build:** Next.js 16.5 production build (`next build` + `next start`) · **Database:** PostgreSQL 16 · **Browser:** Google Chrome (Playwright 1.66)
 
 | Suite | Command | Result |
 |---|---|---|
 | Type check | `npm run typecheck` | ✅ no errors |
 | Unit tests | `npm test` | ✅ **17 / 17 passed** |
-| End-to-end (browser) | `npm run test:e2e` | ✅ **40 / 40 passed** (1.9 min) |
+| End-to-end (browser) | `npm run test:e2e` | ✅ **40 / 40 passed** (1.6 min) |
+| Catalogue product QA | `python3 scripts/catalog/batch.py N` (18 batches) | ✅ **356 / 356 generated products passed**: interaction checks at desktop and phone widths, ZIP verified, live page, demo and search confirmed |
+| Live catalogue walk | Playwright across `/products` pages 1–16 | ✅ **370 unique products** listed, 370/370 product pages load with a Buy button, 0 "Coming soon", sort and search work |
+
+## Catalogue QA (356 generated products)
+Every generated product went through an automated browser check before it was listed. The check opened the demo in Chromium at 1440×900 and 390×844 and failed the product on any JavaScript error, console error, failed request or phone-width horizontal overflow. It then ran the product's own interaction script: 2–14 steps, 8 on average (for example: filter a dashboard table and confirm the row count drops; enter a wrong OTP and confirm the error, then the right one; drag a Kanban card and confirm the WIP limit turns red; sort a React data table and select a page of rows). Each product was then imported, and its ZIP was re-opened to confirm every file was inside. Finally the live product page, demo URL, `/api/search`, version row and images were each verified. Products that failed on the first run were fixed and re-tested before their batch could close. Details are in `docs/CATALOGUE.md` and `docs/CATALOGUE-TRACKER.md`.
+
+Two store fixes came out of the final walk-through. First, an out-of-range `?page=` used to show "Page 31 of 16" with an empty grid; it now shows the last page. Second, search now also matches product tags, so for example "otp" finds the five verification-code components.
 
 ## How payments were tested — and what that does and doesn't prove
 

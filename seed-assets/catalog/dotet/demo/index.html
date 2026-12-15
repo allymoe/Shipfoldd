@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Dotet — A phone-number login with a country picker that formats Kenyan numbers as you type</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<form class="auth" id="f" novalidate><h2>Log in with your phone</h2><p class="sub">We'll text you a one-time code.</p><label class="f"><span>Phone number</span><div class="ph"><select id="cc" aria-label="Country code"><option value="254" data-n="9">🇰🇪 +254</option><option value="256" data-n="9">🇺🇬 +256</option><option value="255" data-n="9">🇹🇿 +255</option><option value="250" data-n="9">🇷🇼 +250</option><option value="234" data-n="10">🇳🇬 +234</option><option value="27" data-n="9">🇿🇦 +27</option><option value="44" data-n="10">🇬🇧 +44</option><option value="1" data-n="10">🇺🇸 +1</option></select><input id="num" inputmode="tel" placeholder="712 345 678" autocomplete="tel-national"></div></label><p class="sub" id="hint">9 digits after the country code</p><button class="go" id="go" disabled>Send code</button><p class="ok" id="ok" role="status"></p></form>
+<script src="script.js"></script>
+</body>
+</html>

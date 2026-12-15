@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit Metrics — SaaS analytics</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="app">
+<aside><div class="logo">orbit<span>.</span></div>
+<a class="on">◎ Dashboard</a><a>↗ Growth</a><a>⟳ Retention</a><a>◷ Revenue</a><a>☰ Customers</a><a>⚙ Settings</a></aside>
+<main>
+<header><h1>Product health</h1><div class="seg"><button class="on">MRR</button><button>Users</button><button>Churn</button></div></header>
+<section class="tiles">
+  <div class="tile"><small>MRR</small><b>$84,210</b><svg viewBox="0 0 100 30"><polyline points="0,24 12,22 24,23 36,18 48,19 60,13 72,14 84,8 100,5"/></svg></div>
+  <div class="tile"><small>Active users</small><b>12,904</b><svg viewBox="0 0 100 30"><polyline points="0,20 12,21 24,17 36,18 48,14 60,15 72,11 84,12 100,7"/></svg></div>
+  <div class="tile"><small>Net retention</small><b>118%</b><svg viewBox="0 0 100 30"><polyline points="0,15 12,14 24,16 36,12 48,13 60,11 72,10 84,9 100,8"/></svg></div>
+  <div class="tile warn"><small>Churn</small><b>2.4%</b><svg viewBox="0 0 100 30"><polyline points="0,10 12,12 24,11 36,14 48,13 60,16 72,15 84,18 100,17"/></svg></div>
+</section>
+<section class="row">
+  <div class="panel big"><h2>Revenue by plan</h2><div class="bars" id="bars"></div><div class="months" id="months"></div></div>
+  <div class="panel"><h2>Activation funnel</h2>
+    <ol class="funnel"><li style="--v:100%"><span>Signed up</span><b>4,120</b></li><li style="--v:72%"><span>Created project</span><b>2,966</b></li><li style="--v:48%"><span>Invited team</span><b>1,978</b></li><li style="--v:31%"><span>Upgraded</span><b>1,277</b></li></ol>
+  </div>
+</section>
+</main></div>
+<script src="script.js"></script>
+</body></html>

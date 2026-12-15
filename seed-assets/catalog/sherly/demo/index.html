@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Sherly — A passwordless magic-link login with an animated envelope confirmation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="auth" id="card"><section id="s1"><h2>Sign in without a password</h2><p class="sub">We'll e-mail you a link that signs you in.</p><label class="f"><span>Work e-mail</span><input id="email" type="email" ></label><p class="err" id="err"></p><button class="go" id="send">Send magic link</button></section><section id="s2" hidden><div class="env"><i></i></div><h2>Check your inbox</h2><p class="sub">We sent a sign-in link to <b id="to"></b>. It works for 15 minutes.</p><button class="go" id="again">Resend link</button><button class="link" id="diff">Use a different e-mail</button></section></div>
+<script src="script.js"></script>
+</body>
+</html>

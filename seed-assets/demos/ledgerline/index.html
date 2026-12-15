@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerline — finance dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="dot"></span>Ledgerline</div>
+  <nav>
+    <a class="on" href="#">Overview</a><a href="#">Accounts</a><a href="#">Cash flow</a><a href="#">Invoices</a><a href="#">Budgets</a><a href="#">Reports</a>
+  </nav>
+  <div class="plan"><b>Quarter close</b><span>4 tasks left before 30 Jun</span><i style="--p:68%"></i></div>
+</aside>
+<main>
+  <header>
+    <div><h1>Good morning, Amara</h1><p>Here's where the money is this week.</p></div>
+    <div class="range" role="tablist"><button data-r="7">7D</button><button class="on" data-r="30">30D</button><button data-r="90">90D</button></div>
+  </header>
+  <section class="kpis">
+    <article><span>Cash on hand</span><strong data-count="482910">$0</strong><em class="up">+8.2%</em></article>
+    <article><span>Monthly revenue</span><strong data-count="128440">$0</strong><em class="up">+12.5%</em></article>
+    <article><span>Operating costs</span><strong data-count="61275">$0</strong><em class="down">+3.1%</em></article>
+    <article><span>Runway</span><strong>23 mo</strong><em class="up">+2 mo</em></article>
+  </section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Net cash flow</h2><span class="legend"><i class="a"></i>Income <i class="b"></i>Spend</span></div><canvas id="flow" height="260"></canvas></div>
+    <div class="card split"><h2>Spend by team</h2>
+      <ul>
+        <li><span>Engineering</span><b>$24.1k</b><i style="--w:78%"></i></li>
+        <li><span>Marketing</span><b>$14.6k</b><i style="--w:52%"></i></li>
+        <li><span>Operations</span><b>$11.0k</b><i style="--w:40%"></i></li>
+        <li><span>Sales</span><b>$8.3k</b><i style="--w:30%"></i></li>
+        <li><span>People</span><b>$3.2k</b><i style="--w:14%"></i></li>
+      </ul>
+    </div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Recent transactions</h2><input id="q" placeholder="Filter…" aria-label="Filter transactions"></div>
+    <table id="tx"><thead><tr><th>Payee</th><th>Category</th><th>Date</th><th class="r">Amount</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

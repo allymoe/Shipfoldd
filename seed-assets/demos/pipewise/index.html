@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pipewise — sales CRM</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top">
+  <div class="brand">◆ Pipewise</div>
+  <nav><a class="on">Pipeline</a><a>Contacts</a><a>Companies</a><a>Tasks</a><a>Reports</a></nav>
+  <div class="me"><input placeholder="Search deals" aria-label="Search deals" id="search"><span class="av">JK</span></div>
+</header>
+<section class="bar">
+  <div><h1>Q3 pipeline</h1><p><b id="total">$0</b> across <b id="count">0</b> open deals · drag cards between stages</p></div>
+  <button id="add">+ New deal</button>
+</section>
+<main id="board"></main>
+<template id="col"><section class="col"><header><span class="name"></span><span class="sum"></span></header><div class="list"></div></section></template>
+<script src="script.js"></script>
+</body></html>

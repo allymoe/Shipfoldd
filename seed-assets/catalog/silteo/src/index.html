@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Silteo — Search results with removable filter chips, sort and an animated result grid</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="sf"><div class="bar"><input id="q" placeholder="Search rentals…" aria-label="Search"><select id="addf" aria-label="Add filter"><option value="">+ Add filter</option><option value="type:Apartment">Apartment</option><option value="type:House">House</option><option value="beds:2">2+ bedrooms</option><option value="beds:3">3+ bedrooms</option><option value="pets:yes">Pets allowed</option></select><select id="sort" aria-label="Sort"><option value="">Sort</option><option value="p">Price</option><option value="n">Name</option></select></div><div class="chips" id="chips"></div><p class="sub" id="count"></p><div class="grid" id="grid"></div></div>
+<script src="script.js"></script>
+</body>
+</html>

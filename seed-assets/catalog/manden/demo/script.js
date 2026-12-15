@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const upd=()=>$("#n").textContent=document.querySelectorAll(".fl.on").length+" flipped";document.querySelectorAll(".fl").forEach(c=>{const t=()=>{const on=c.classList.toggle("on");c.setAttribute("aria-pressed",on);upd()};c.onclick=e=>{if(e.target.tagName!=="A")t()};c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}});document.querySelectorAll(".bk a").forEach(a=>a.onclick=e=>e.preventDefault());

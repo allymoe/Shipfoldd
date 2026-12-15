@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+function set(v){v=Math.max(0,Math.min(100,Math.round(v)));$("#fill").style.width=v+"%";$("#pb").setAttribute("aria-valuenow",v);$("#arc").setAttribute("stroke-dasharray",v+" 100");$("#pct").textContent=v+"%";$("#top").style.width=v+"%";document.querySelectorAll(".steps li").forEach((l,i)=>l.classList.toggle("on",v>=(i+1)*20));$("#v").value=v}$("#v").oninput=e=>set(+e.target.value);let t;$("#sim").onclick=()=>{clearInterval(t);let v=0;t=setInterval(()=>{v+=Math.random()*9;set(v);if(v>=100){clearInterval(t);set(100)}},120)};set(0);

@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const ics=[...document.querySelectorAll(".ic")];$("#dock").onmousemove=e=>{ics.forEach(ic=>{const r=ic.getBoundingClientRect();const d=Math.abs(e.clientX-(r.left+r.width/2));const base=innerWidth<560?34:52;const s=base+Math.max(0,base*.65*(1-d/150));ic.style.width=ic.style.height=s+"px"})};$("#dock").onmouseleave=()=>ics.forEach(ic=>ic.style.width=ic.style.height="");ics.forEach(ic=>ic.onclick=()=>{ic.classList.remove("bounce");void ic.offsetWidth;ic.classList.add("bounce","run");$("#opened").textContent="Opened "+ic.dataset.l});

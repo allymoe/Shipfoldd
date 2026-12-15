@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s);
+$(".b2").onclick=e=>{const b=e.currentTarget;b.classList.add("go");setTimeout(()=>{b.querySelector("span").textContent="Done ✓"},1600);setTimeout(()=>{b.classList.remove("go");b.querySelector("span").textContent="Download"},3200)};
+$(".b3").onclick=e=>{const b=e.currentTarget;b.classList.add("go");setTimeout(()=>b.classList.remove("go"),1200)};
+let n=0;$(".b4").onclick=e=>{const b=e.currentTarget;b.dataset.n=++n;b.classList.remove("go");void b.offsetWidth;b.classList.add("go")};
+let hold;$(".b5").onmousedown=e=>{const b=e.currentTarget;hold=setTimeout(()=>{b.classList.add("done");b.textContent="Deleted";setTimeout(()=>{b.classList.remove("done");b.textContent="Delete"},1500)},1200)};$(".b5").onmouseup=()=>clearTimeout(hold);
+$(".b6").onclick=e=>{const b=e.currentTarget;b.classList.add("go");b.textContent="Copied ✓";setTimeout(()=>{b.classList.remove("go");b.textContent="Copy link"},1400)};
+$(".b8").onclick=e=>{const b=e.currentTarget;b.classList.toggle("go");for(let i=0;i<10;i++){const s=document.createElement("i");s.className="spark";const a=i/10*Math.PI*2;s.style.setProperty("--x",Math.cos(a)*44+"px");s.style.setProperty("--y",Math.sin(a)*44+"px");s.style.left="50%";s.style.top="50%";b.append(s);setTimeout(()=>s.remove(),600)}};
+$(".b10").onclick=e=>{const b=e.currentTarget;b.classList.add("go");setTimeout(()=>b.classList.remove("go"),1800)};
+const m=$(".b11");m.parentElement.onmousemove=e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.3}px)`};m.parentElement.onmouseleave=()=>m.style.transform="";
+$(".b12").onmousemove=e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--x",e.clientX-r.left+"px");e.currentTarget.style.setProperty("--y",e.clientY-r.top+"px")};

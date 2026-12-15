@@ -1,0 +1,8 @@
+const I=[["Chai masala 250g","BEV-0112","Beverages",420,150],["Arabica beans 1kg","BEV-0145","Beverages",38,60],["Maize flour 2kg","DRY-0201","Dry goods",910,300],["Basmati rice 5kg","DRY-0233","Dry goods",120,140],["Dish soap 750ml","HSE-0310","Household",0,80],["Sunflower oil 3L","DRY-0260","Dry goods",265,100],["Mango juice 1L","BEV-0177","Beverages",74,90],["Bin liners x30","HSE-0342","Household",540,120]];
+const rows=document.getElementById("rows");let q="",c="";
+function render(){const list=I.filter(i=>(i[0]+i[1]).toLowerCase().includes(q)&&(!c||i[2]===c));document.getElementById("low").textContent=I.filter(i=>i[3]<=i[4]).length;
+rows.innerHTML=list.map(i=>{const s=i[3]===0?["out","Out of stock"]:i[3]<=i[4]?["low","Reorder"]:["ok","In stock"];const pct=Math.min(100,i[3]/(i[4]*3)*100);
+return `<tr><td><input type="checkbox" aria-label="Select ${i[0]}"></td><td><b>${i[0]}</b></td><td class="mono">${i[1]}</td><td>${i[2]}</td><td>${i[3]}<span class="meter"><i style="width:${pct}%;background:${s[0]==="ok"?"#0e7c66":s[0]==="low"?"#f59e0b":"#ef4444"}"></i></span></td><td>${i[4]}</td><td><span class="st ${s[0]}">${s[1]}</span></td></tr>`}).join("")}
+render();document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();render()};document.getElementById("cat").onchange=e=>{c=e.target.value;render()};
+document.getElementById("all").onchange=e=>rows.querySelectorAll("input").forEach(x=>x.checked=e.target.checked);
+document.getElementById("reorder").onclick=()=>{const n=rows.querySelectorAll("input:checked").length;const t=document.getElementById("toast");t.textContent=n?`Purchase order drafted for ${n} item${n>1?"s":""}`:"Select items to reorder first";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};

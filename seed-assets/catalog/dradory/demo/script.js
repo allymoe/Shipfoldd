@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const P=[...document.querySelectorAll(".pn")];const act=p=>{P.forEach(x=>{x.classList.toggle("on",x===p);x.setAttribute("aria-selected",x===p)});$("#n").textContent=p.querySelector("h3").textContent};P.forEach((p,i)=>{p.onmouseenter=()=>act(p);p.onclick=()=>act(p);p.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();P[(i+1)%P.length].focus();act(P[(i+1)%P.length])}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();P[(i-1+P.length)%P.length].focus();act(P[(i-1+P.length)%P.length])}}});

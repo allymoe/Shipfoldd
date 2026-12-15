@@ -1,0 +1,8 @@
+const P=[["Lake market basket","baskets",48,"#d9a273"],["Indigo table runner","textiles",36,"#46629a"],["Clay pour-over set","kitchen",62,"#c8643b"],["Sisal storage trio","baskets",74,"#b89a6a"],["Olive wood spoons","kitchen",22,"#8f7a4c"],["Wool throw, oat","textiles",120,"#d7c6a5"],["Palm fruit bowl","baskets",34,"#a9773f"],["Stoneware mugs, pair","kitchen",40,"#6f8577"]];
+let bag=[],f="all";const grid=document.getElementById("grid");
+function render(){grid.innerHTML=P.filter(p=>f==="all"||p[1]===f).map((p,i)=>`<article class="p"><div class="ph" style="background:${p[3]}"></div><h3>${p[0]}</h3><div class="row"><span>$${p[2]}</span><button class="add" data-i="${P.indexOf(p)}">Add</button></div></article>`).join("");grid.querySelectorAll(".add").forEach(b=>b.onclick=()=>{bag.push(P[+b.dataset.i]);upd();open(true)})}
+function upd(){document.getElementById("n").textContent=bag.length;document.getElementById("items").innerHTML=bag.map(p=>`<li><span>${p[0]}</span><b>$${p[2]}</b></li>`).join("")||"<li>Your bag is empty.</li>";document.getElementById("sub").textContent="$"+bag.reduce((a,p)=>a+p[2],0)}
+function open(v){document.getElementById("drawer").classList.toggle("open",v);document.getElementById("scrim").classList.toggle("open",v)}
+document.getElementById("bag").onclick=()=>open(true);document.getElementById("close").onclick=()=>open(false);document.getElementById("scrim").onclick=()=>open(false);
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");f=b.dataset.f;render()});
+render();upd();

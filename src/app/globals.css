@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Shipfold tokens ───────────────────────────────────────────────
+   Mist   #EEF0F4  page background (light)
+   Ink    #141821  text / dark surfaces
+   Cobalt #3442F0  actions, focus, links
+   Coral  #FF5A36  sale prices and discounts only
+   Fern   #12805C  success, owned
+   ──────────────────────────────────────────────────────────────── */
+:root {
+  --bg: #eef0f4;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --ink: #141821;
+  --ink-2: #4a5163;
+  --ink-3: #7a8194;
+  --line: #dadde5;
+  --accent: #3442f0;
+  --accent-ink: #ffffff;
+  --accent-soft: #e5e7ff;
+  --hot: #e9472a;
+  --ok: #12805c;
+  --shadow: 0 1px 0 rgba(20, 24, 33, 0.04), 0 8px 24px -12px rgba(20, 24, 33, 0.18);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0d1017;
+  --surface: #151a24;
+  --surface-2: #1b2130;
+  --ink: #eef1f7;
+  --ink-2: #a3abbd;
+  --ink-3: #6f7889;
+  --line: #262d3d;
+  --accent: #7c86ff;
+  --accent-ink: #0d1017;
+  --accent-soft: #232a52;
+  --hot: #ff7a5c;
+  --ok: #3cc48f;
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 30px -14px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-hot: var(--hot);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), sans-serif;
+  --shadow-card: var(--shadow);
+}
+
+html { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* component classes live in the components layer so Tailwind utilities (h-12, w-full, hidden…) can override them */
+@layer components {
+.font-display { font-family: var(--font-display); font-variation-settings: "wdth" 90; letter-spacing: -0.025em; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 2.75rem; padding: 0 1.25rem;
+  border-radius: 999px; font-weight: 600; font-size: .9375rem; transition: transform .15s ease, background-color .15s ease, opacity .15s; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; pointer-events: none; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--ink)); }
+.btn-ink { background: var(--ink); color: var(--bg); }
+.btn-ink:hover { opacity: .9; }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-sm { height: 2.25rem; padding: 0 .9rem; font-size: .875rem; }
+.btn-danger { background: #c62f1b; color: #fff; }
+
+.input { width: 100%; height: 2.75rem; padding: 0 .875rem; border-radius: 10px; background: var(--surface); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line); font-size: .9375rem; transition: box-shadow .15s; }
+.input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+textarea.input { height: auto; padding: .75rem .875rem; line-height: 1.5; }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2rem; }
+.label { display: block; font-size: .8125rem; font-weight: 600; color: var(--ink-2); margin-bottom: .375rem; }
+
+.card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
+.hairline { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* long-form content rendered from markdown */
+.prose-sf { line-height: 1.65; color: var(--ink-2); max-width: 68ch; }
+.prose-sf h2, .prose-sf h3, .prose-sf h4 { color: var(--ink); font-weight: 650; margin: 1.6em 0 .5em; line-height: 1.25; }
+.prose-sf h2 { font-size: 1.35rem; } .prose-sf h3 { font-size: 1.125rem; }
+.prose-sf p { margin: .75em 0; }
+.prose-sf ul, .prose-sf ol { margin: .75em 0; padding-left: 1.25em; }
+.prose-sf ul { list-style: disc; } .prose-sf ol { list-style: decimal; }
+.prose-sf li { margin: .3em 0; }
+.prose-sf a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-sf code { font-family: var(--font-mono); font-size: .875em; background: var(--surface-2); padding: .1em .35em; border-radius: 5px; color: var(--ink); }
+.prose-sf pre { background: #10131b; color: #e6e9f2; border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; margin: 1em 0; font-size: .85rem; }
+.prose-sf pre code { background: none; color: inherit; padding: 0; }
+.prose-sf blockquote { border-left: 3px solid var(--accent); padding-left: 1em; color: var(--ink-2); }
+.prose-sf strong { color: var(--ink); }
+
+/* code viewer (sugar-high tokens) */
+.code-view { --sh-class: #7cc4ff; --sh-identifier: #e6e9f2; --sh-sign: #8b93a7; --sh-property: #9fb2ff; --sh-entity: #7ee2b8;
+  --sh-jsxliterals: #ffd28a; --sh-string: #ffb38a; --sh-keyword: #ff8fb1; --sh-comment: #687089; }
+
+}
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

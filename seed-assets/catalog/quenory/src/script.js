@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch{}a.remove()}}document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{await copyText(b.dataset.copy);b.classList.add("done");$("#n").textContent="Copied: "+b.dataset.copy;setTimeout(()=>b.classList.remove("done"),2000)});

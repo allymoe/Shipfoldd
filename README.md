@@ -39,7 +39,8 @@ Payments appear at checkout once their keys are in the environment and they're s
 | `npm run dev` / `build` / `start` | Develop, build, run |
 | `npm run db:migrate` | Apply SQL migrations in `drizzle/` |
 | `npm run db:generate` | Create a new migration after editing `src/db/schema.ts` |
-| `npm run db:seed` | Load the sample catalogue (`-- --reset` to replace it) |
+| `npm run db:seed` | Load the 14 launch products (`-- --reset` to replace them) |
+| `python3 scripts/catalog/batch.py status` | Rebuild the 370-product catalogue tracker (`docs/CATALOGUE-TRACKER.md`); see `docs/CATALOGUE.md` to generate, test and import the full catalogue |
 | `npm run admin:create -- --email …` | Create or promote an administrator |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser end-to-end tests against a local gateway emulator (Playwright) |

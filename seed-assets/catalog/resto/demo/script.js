@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll(".seg").forEach(g=>{const B=[...g.querySelectorAll("button")];const pick=i=>{B.forEach((b,k)=>b.setAttribute("aria-checked",k===i));g.querySelector(".th").style.transform="translateX("+i*100+"%)";$("#out").textContent=B[i].textContent};B.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{if(e.key==="ArrowRight")pick(Math.min(3,i+1));if(e.key==="ArrowLeft")pick(Math.max(0,i-1))}});pick(1)});

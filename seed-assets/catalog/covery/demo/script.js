@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const R={len:v=>v.length>=10,num:v=>/\d/.test(v),up:v=>/[A-Z]/.test(v),sym:v=>/[^A-Za-z0-9]/.test(v)};function upd(){const v=$("#pass").value;let all=true;document.querySelectorAll(".rules li").forEach(li=>{const ok=R[li.dataset.r](v);li.classList.toggle("ok",ok);all=all&&ok});$("#go").disabled=!(all&&$("#terms").checked&&$("#name").value.trim())}["#pass","#name"].forEach(s=>$(s).addEventListener("input",upd));$("#terms").onchange=upd;$("#f").onsubmit=e=>{e.preventDefault();$("#ok").textContent="Account created ✓"};

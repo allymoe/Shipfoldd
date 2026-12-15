@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stockroom — inventory manager</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b>▣ Stockroom</b><nav><a class="on">Inventory</a><a>Orders</a><a>Suppliers</a><a>Locations</a></nav><span class="loc">Nairobi warehouse ▾</span></header>
+<main>
+  <section class="summary">
+    <div><small>SKUs</small><b>1,284</b></div><div><small>Stock value</small><b>KES 8.4M</b></div><div class="alert"><small>Low stock</small><b id="low">0</b></div><div><small>Incoming</small><b>6 POs</b></div>
+  </section>
+  <section class="tools"><input id="q" placeholder="Search by name or SKU" aria-label="Search inventory"><select id="cat" aria-label="Category"><option value="">All categories</option><option>Beverages</option><option>Dry goods</option><option>Household</option></select><button id="reorder">Create purchase order</button></section>
+  <table><thead><tr><th><input type="checkbox" id="all" aria-label="Select all"></th><th>Item</th><th>SKU</th><th>Category</th><th>On hand</th><th>Reorder at</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>

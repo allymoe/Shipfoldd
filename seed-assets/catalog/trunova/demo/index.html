@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Water utility billing dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-rail">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">WU</span><b>Water utility billing</b></div>
+  <nav><a href="#" class="on" data-icon="C"><span>Customers</span></a><a href="#" class="" data-icon="M"><span>Meters</span></a><a href="#" class="" data-icon="B"><span>Billing</span></a><a href="#" class="" data-icon="P"><span>Payments</span></a><a href="#" class="" data-icon="F"><span>Faults</span></a></nav>
+  <div class="me"><span class="avatar">CM</span><div><b>Achieng Banda</b><small>Utility managers</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Customers</h1><p>Water utility billing · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Consumption</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Consumption chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Collection target</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Accounts</h2><input id="q" placeholder="Search…" aria-label="Search Accounts"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Penova — An animated star rating with hover preview, half-star labels and a feedback box</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<form class="rate" id="f"><h3>How was your delivery?</h3><div class="stars" role="radiogroup" aria-label="Rating"><input type="radio" name="r" id="r1" value="1"><label for="r1" title="1 star">★</label><input type="radio" name="r" id="r2" value="2"><label for="r2" title="2 stars">★</label><input type="radio" name="r" id="r3" value="3"><label for="r3" title="3 stars">★</label><input type="radio" name="r" id="r4" value="4"><label for="r4" title="4 stars">★</label><input type="radio" name="r" id="r5" value="5"><label for="r5" title="5 stars">★</label></div><p id="lbl">Tap a star</p><textarea id="why" placeholder="What went wrong?" hidden></textarea><button class="go" id="send" disabled>Send feedback</button><p class="ok" id="ok"></p></form>
+<script src="script.js"></script>
+</body>
+</html>

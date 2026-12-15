@@ -1,0 +1,2 @@
+const $ = (s) => document.querySelector(s);
+const T=[...document.querySelectorAll('[role=tab]')];function sel(t){T.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on});$("#ul").style.left=t.offsetLeft+"px";$("#ul").style.width=t.offsetWidth+"px";t.focus()}T.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const k={ArrowRight:(i+1)%T.length,ArrowLeft:(i-1+T.length)%T.length,Home:0,End:T.length-1}[e.key];if(k!==undefined){e.preventDefault();sel(T[k])}}});sel(T[0]);

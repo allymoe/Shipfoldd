@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lealtex — A three-step checkout stepper with delivery options and an order summary</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<form class="auth wide" id="f" novalidate><ol class="steps"><li class="on">Shipping</li><li>Delivery</li><li>Review</li></ol><section class="st on"><label class="f"><span>Full name</span><input id="name" type="text" ></label><label class="f"><span>Address</span><input id="addr" type="text" ></label><label class="f"><span>Phone</span><input id="phone" type="tel" ></label></section><section class="st"><label class="pl"><input type="radio" name="d" value="0" checked><span><b>Standard · 3–5 days</b><small>Free</small></span></label><label class="pl"><input type="radio" name="d" value="450" ><span><b>Express · next day</b><small>KES 450</small></span></label><label class="pl"><input type="radio" name="d" value="800" ><span><b>Same-day (Nairobi)</b><small>KES 800</small></span></label></section><section class="st"><dl id="sum"></dl></section><p class="err" id="err"></p><div class="row2"><button type="button" class="link" id="back">Back</button><button class="go" id="next">Continue</button></div><p class="ok" id="ok"></p></form>
+<script src="script.js"></script>
+</body>
+</html>

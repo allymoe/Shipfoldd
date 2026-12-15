@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Agency client portal dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-sidebar">
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">AC</span><b>Agency client portal</b></div>
+  <nav><a href="#" class="on" data-icon="C"><span>Clients</span></a><a href="#" class="" data-icon="P"><span>Projects</span></a><a href="#" class="" data-icon="R"><span>Retainers</span></a><a href="#" class="" data-icon="I"><span>Invoices</span></a><a href="#" class="" data-icon="F"><span>Feedback</span></a></nav>
+  <div class="me"><span class="avatar">SI</span><div><b>Hannah Chebet</b><small>Account managers</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <div><h1>Clients</h1><p>Agency client portal · updated just now</p></div>
+    <div class="tools">
+      <div class="range" role="tablist" aria-label="Date range"><button data-r="7">7D</button><button data-r="30" class="on">30D</button><button data-r="90">90D</button></div>
+      <button class="mode" id="mode" aria-label="Switch light or dark">◐</button>
+    </div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card chart"><div class="ch"><h2>Billable hours</h2><div class="legend" id="legend"></div></div><svg id="chart" viewBox="0 0 640 240" preserveAspectRatio="none" role="img" aria-label="Billable hours chart"></svg><div class="xlab" id="xlab"></div></div>
+    <div class="card panel"><h2>Hours by client type</h2><div id="panel"></div></div>
+  </section>
+  <section class="card">
+    <div class="ch"><h2>Clients</h2><input id="q" placeholder="Search…" aria-label="Search Clients"></div>
+    <div class="tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="count" id="count"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
