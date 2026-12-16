@@ -11,7 +11,13 @@ export const metadata = { title: "Orders" };
 export default async function OrdersPage() {
   const user = await requireUser("/account/orders");
   const orders = await db.query.orders.findMany({ where: eq(schema.orders.userId, user.id), orderBy: desc(schema.orders.createdAt), with: undefined });
-  if (!orders.length) return <p className="text-ink-2">You haven&apos;t placed any orders yet.</p>;
+  if (!orders.length) return (
+    <div className="rounded-[20px] border border-dashed border-line-2 p-12 text-center">
+      <p className="text-lg font-semibold">No orders yet</p>
+      <p className="mt-1 text-ink-2">Orders and their invoices appear here after you check out.</p>
+      <Link href="/products" className="btn btn-primary mt-5">Browse products</Link>
+    </div>
+  );
   return (
     <div className="overflow-x-auto rounded-2xl bg-surface hairline">
       <table className="w-full text-sm">

@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="min-h-dvh lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-bg p-4 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="mb-6 flex items-center justify-between">
-          <Link href="/admin" className="flex items-center gap-2 font-display text-lg font-bold"><LogoMark className="h-6 w-6" />{s.siteName}</Link>
+          <Link href="/admin" className="flex items-center gap-2 font-display text-lg"><LogoMark className="h-6 w-6" />{s.siteName}</Link>
           <ThemeToggle />
         </div>
         <details className="lg:hidden"><summary className="btn btn-ghost btn-sm w-full">Menu</summary><div className="pt-4"><AdminNav badges={{ "/admin/inquiries": open }} /></div></details>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { checkoutSummary } from "@/lib/summary";
 import { formatMoney } from "@/lib/money";
 import { RemoveButton, DiscountForm } from "@/components/checkout/CartControls";
+import { PopularPicks } from "@/components/product/PopularPicks";
 
 export const metadata: Metadata = { title: "Your cart", robots: { index: false } };
 
@@ -10,15 +11,18 @@ export default async function CartPage() {
   const { totals, currency, code, codeError, automatic, ownedLines, image } = await checkoutSummary();
   const fmt = (n: number) => formatMoney(n, currency);
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
-      <h1 className="font-display text-4xl font-bold">Your cart</h1>
+    <div className="mx-auto max-w-[1320px] px-4 pt-10 sm:px-6">
+      <h1 className="font-display text-[2.3rem] sm:text-[2.8rem]">Your cart</h1>
       {ownedLines.length > 0 && <p className="mt-4 rounded-xl bg-accent-soft p-3 text-sm">You already own {ownedLines.map((l) => l.name).join(", ")}, so {ownedLines.length === 1 ? "it isn't" : "they aren't"} included below.</p>}
       {totals.lines.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-line p-12 text-center">
+        <div className="mt-8 rounded-[20px] border border-dashed border-line-2 p-12 text-center">
           <p className="text-lg font-semibold">Your cart is empty</p>
           <p className="mt-1 text-ink-2">Find something you like and try its live demo first.</p>
           <Link href="/products" className="btn btn-primary mt-5">Browse products</Link>
         </div>
+      ) : null}
+      {totals.lines.length === 0 ? (
+        <PopularPicks title="Start with something popular" />
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
           <ul className="divide-y divide-line rounded-2xl bg-surface hairline">

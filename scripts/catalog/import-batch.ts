@@ -74,7 +74,10 @@ for (const slug of slugs) {
     const code = fs.readFileSync(path.join(src, f), "utf8").split("\n").slice(0, 160).join("\n");
     await db.insert(schema.productCodeSamples).values({ productId: row.id, filename: f, language: f.split(".").pop() ?? "txt", code, sortOrder: i });
   }
-  await db.update(schema.products).set({ previewPrefix: prefix, previewEntry: "index.html", codeSizeKb: Math.max(1, Math.round(bytes / 1024)) }).where(eq(schema.products.id, row.id));
+  // code size = the source the buyer downloads (not the bundled demo, which includes React itself)
+  const srcBytes = walk(src).reduce((n, rel) => n + fs.statSync(path.join(src, rel)).size, 0);
+  void bytes;
+  await db.update(schema.products).set({ previewPrefix: prefix, previewEntry: "index.html", codeSizeKb: Math.max(1, Math.round(srcBytes / 1024)) }).where(eq(schema.products.id, row.id));
   results[slug] = { imported: true, zip: `ok (${inZip.length} files, ${Math.round(buf.length / 1024)} KB)` };
 }
 fs.writeFileSync(path.join(ROOT, "qa", "_last-import.json"), JSON.stringify(results, null, 1));

@@ -24,8 +24,8 @@ export default async function AccountOverview({ searchParams }: { searchParams: 
         </form>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Link href="/account/library" className="card p-6 hover:ring-2 hover:ring-accent"><p className="font-display text-4xl font-bold">{owned}</p><p className="mt-1 text-ink-2">products in your library</p></Link>
-        <Link href="/account/orders" className="card p-6 hover:ring-2 hover:ring-accent"><p className="font-display text-4xl font-bold">{orders.length}</p><p className="mt-1 text-ink-2">recent orders</p></Link>
+        <Link href="/account/library" className="card p-6 hover:ring-2 hover:ring-accent"><p className="font-display text-4xl">{owned}</p><p className="mt-1 text-ink-2">products in your library</p></Link>
+        <Link href="/account/orders" className="card p-6 hover:ring-2 hover:ring-accent"><p className="font-display text-4xl">{orders.length}</p><p className="mt-1 text-ink-2">recent orders</p></Link>
       </div>
       <section>
         <h2 className="mb-3 text-lg font-semibold">Recent orders</h2>

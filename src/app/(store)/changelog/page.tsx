@@ -11,7 +11,7 @@ export default async function ChangelogPage() {
     .where(eq(schema.products.status, "published")).orderBy(desc(schema.productVersions.createdAt)).limit(100);
   return (
     <div className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
-      <h1 className="font-display text-4xl font-bold sm:text-5xl">Changelog</h1>
+      <h1 className="font-display text-4xl sm:text-5xl">Changelog</h1>
       <p className="mt-3 text-ink-2">Every release and update. If you own a product, your download already serves its newest version.</p>
       <ol className="mt-10 space-y-6 border-l border-line pl-6">
         {rows.map((r) => (

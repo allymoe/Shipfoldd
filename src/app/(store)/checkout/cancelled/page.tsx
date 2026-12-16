@@ -14,7 +14,7 @@ export default async function CancelledPage({ searchParams }: { searchParams: Pr
   }
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="font-display text-4xl font-bold">Payment cancelled</h1>
+      <h1 className="font-display text-4xl">Payment cancelled</h1>
       <p className="mt-3 text-ink-2">Nothing was charged. Your cart is still here whenever you&apos;re ready.</p>
       <div className="mt-6 flex justify-center gap-3"><Link href="/checkout" className="btn btn-primary">Back to checkout</Link><Link href="/products" className="btn btn-ghost">Keep browsing</Link></div>
     </div>

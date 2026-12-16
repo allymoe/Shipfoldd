@@ -32,7 +32,7 @@ export default async function CollectionPage({ params }: Props) {
       <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
         <div>
           <p className="text-sm font-medium text-accent">Bundle · {items.length} products</p>
-          <h1 className="mt-1 font-display text-4xl font-bold sm:text-5xl">{c.name}</h1>
+          <h1 className="mt-1 font-display text-4xl sm:text-5xl">{c.name}</h1>
           <p className="mt-3 max-w-2xl text-lg text-ink-2">{c.description}</p>
         </div>
         {c.bundlePriceUsd != null && (

@@ -6,6 +6,7 @@ import { catColor } from "@/lib/ui";
 import { ProductCard } from "@/components/product/ProductCard";
 import { toCardData } from "@/components/product/cards";
 import { SortSelect } from "./SortSelect";
+import { PopularPicks } from "@/components/product/PopularPicks";
 
 type SP = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
@@ -135,6 +136,7 @@ export async function CatalogView({ basePath, filters, title, intro, accent }: {
               <Link href={basePath} className="btn btn-ghost mt-5">Clear filters</Link>
             </div>
           )}
+          {!items.length && <PopularPicks title="Or start with something popular" limit={3} />}
 
           {pages > 1 && <Pager page={page} pages={pages} href={(n) => href({ page: n })} />}
         </div>

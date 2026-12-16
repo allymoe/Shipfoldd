@@ -16,12 +16,19 @@ const { storage } = await import("../../src/lib/storage");
 const ROOT = path.join(process.cwd(), "seed-assets", "catalog");
 const manifest: { slug: string; name: string }[] = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8"));
 
-let attached = 0, unchanged = 0, missing = 0;
+const walk = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)).map((r) => path.join(e.name, r)) : [e.name]);
+let attached = 0, unchanged = 0, missing = 0, sizesFixed = 0;
 for (const p of manifest) {
   const file = path.join(ROOT, p.slug, "shots", "card.jpg");
   if (!fs.existsSync(file)) { missing++; continue; }
-  const product = await db.query.products.findFirst({ where: eq(schema.products.slug, p.slug), columns: { id: true, name: true } });
+  const product = await db.query.products.findFirst({ where: eq(schema.products.slug, p.slug), columns: { id: true, name: true, codeSizeKb: true } });
   if (!product) { missing++; continue; }
+  // code size shown on the product page = the downloadable source (older imports measured the bundled demo)
+  const srcDir = path.join(ROOT, p.slug, "src");
+  if (fs.existsSync(srcDir)) {
+    const kb = Math.max(1, Math.round(walk(srcDir).reduce((n, rel) => n + fs.statSync(path.join(srcDir, rel)).size, 0) / 1024));
+    if (product.codeSizeKb !== kb) { await db.update(schema.products).set({ codeSizeKb: kb }).where(eq(schema.products.id, product.id)); sizesFixed++; }
+  }
   const buf = fs.readFileSync(file);
   const hash = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 10);
   const key = `public/products/${product.id}/images/card-${hash}.jpg`;
@@ -36,5 +43,5 @@ for (const p of manifest) {
   await db.insert(schema.productImages).values({ productId: product.id, storageKey: key, alt: `${product.name} — close-up`, sortOrder: -1 });
   attached++;
 }
-console.log(JSON.stringify({ attached, unchanged, missing }));
+console.log(JSON.stringify({ attached, unchanged, missing, sizesFixed }));
 await pool.end();

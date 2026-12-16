@@ -29,7 +29,7 @@ export function PendingPoller({ orderId, provider, initialFailed }: { orderId: s
   if (state.status === "failed") {
     return (
       <div className="text-center">
-        <h1 className="font-display text-3xl font-bold">The payment didn&apos;t go through</h1>
+        <h1 className="font-display text-3xl">The payment didn&apos;t go through</h1>
         <p className="mt-2 text-ink-2">{state.reason ? `${state.reason}. ` : ""}You haven&apos;t been charged. You can try again or pick another method.</p>
         <Link href="/checkout" className="btn btn-primary mt-6">Try again</Link>
       </div>
@@ -38,7 +38,7 @@ export function PendingPoller({ orderId, provider, initialFailed }: { orderId: s
   return (
     <div className="text-center">
       <Loader2 className="mx-auto animate-spin text-accent" size={40} />
-      <h1 className="mt-6 font-display text-3xl font-bold">{provider === "mpesa" ? "Check your phone" : "Confirming your payment"}</h1>
+      <h1 className="mt-6 font-display text-3xl">{provider === "mpesa" ? "Check your phone" : "Confirming your payment"}</h1>
       <p className="mx-auto mt-2 max-w-md text-ink-2">
         {provider === "mpesa" ? "We sent an M-Pesa prompt to your phone. Enter your PIN to approve it — this page updates by itself." : "We're waiting for the payment provider to confirm. This usually takes a few seconds."}
       </p>
