@@ -45,7 +45,7 @@ On Render: Build `npm ci && npm run build && npm run db:migrate`, Start `npm sta
   `private/backups/<time>-release.json.gz` in the storage bucket. If the snapshot fails, the release stops and the live version keeps running.
   Set `SNAPSHOT_BEFORE_RELEASE=false` to skip it. Restore (replaces all data, in one transaction):
   `CONFIRM_RESTORE=yes npx tsx --conditions=react-server scripts/db/restore.ts private/backups/<file>.json.gz`
-- **Code rollback:** each release to production is tagged in git (e.g. `pre-redesign`); redeploy an earlier deployment from the
+- **Code rollback:** the version before each big release is kept as a branch (e.g. `rollback/pre-redesign`); redeploy an earlier deployment from the
   Railway dashboard, or `git revert` the merge on `main` and push.
 
 ## 6. Updating
