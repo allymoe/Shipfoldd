@@ -5,6 +5,10 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { getSettings } from "@/lib/settings";
 
+// Every page reads store settings and the session from the database, so nothing is pre-rendered at build time
+// (builds must not need a reachable database — e.g. Docker or Railway image builds).
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   const base = process.env.APP_URL ?? "http://localhost:3000";

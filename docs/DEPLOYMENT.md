@@ -48,3 +48,35 @@ On Render: Build `npm ci && npm run build && npm run db:migrate`, Start `npm sta
 - `npm run admin:create -- --email you@example.com [--name "Name"]` creates an admin or promotes an existing account. The password is prompted (or read from `ADMIN_PASSWORD`), minimum 12 characters.
 - Admins can promote or demote other users in **Admin → Customers → (customer) → Make admin**. You can't remove your own admin role or disable yourself.
 - Role changes and disabling sign the user out everywhere immediately.
+
+## Railway
+
+The repository deploys to Railway as one web service plus Railway's managed PostgreSQL and an S3-compatible Railway Bucket.
+
+| Setting | Value |
+|---|---|
+| Builder | Dockerfile, path `railway.Dockerfile` |
+| Pre-deploy command | `sh scripts/release.sh` (migrations, seed, catalogue import; safe to repeat. Set `IMPORT_CATALOGUE=false` to skip the 356-product import) |
+| Start | the image's default (`node .next/standalone/server.js`, listens on `$PORT`) |
+| Healthcheck | `/robots.txt` |
+
+Service variables (references are resolved by Railway):
+
+```
+APP_URL=https://${{RAILWAY_PUBLIC_DOMAIN}}
+APP_SECRET=<48+ random characters>
+DATABASE_URL=${{Postgres.DATABASE_URL}}
+DATABASE_SSL=false
+TRUST_PROXY=true
+STORAGE_DRIVER=s3
+S3_BUCKET=${{<bucket>.BUCKET}}
+S3_ENDPOINT=${{<bucket>.ENDPOINT}}
+S3_REGION=${{<bucket>.REGION}}
+S3_ACCESS_KEY_ID=${{<bucket>.ACCESS_KEY_ID}}
+S3_SECRET_ACCESS_KEY=${{<bucket>.SECRET_ACCESS_KEY}}
+EMAIL_DRIVER=log            # or smtp + SMTP_* to send real e-mail
+SEED_ADMIN_EMAIL=<you>
+SEED_ADMIN_PASSWORD=<strong password>
+```
+
+Payment gateways stay off until you add their keys (see `docs/PAYMENTS.md`).

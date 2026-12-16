@@ -9,6 +9,8 @@ RUN npm ci --no-audit --no-fund
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+# placeholder so modules load during `next build`; nothing connects at build time (not used at runtime)
+ENV DATABASE_URL=postgres://build:build@127.0.0.1:5432/build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
