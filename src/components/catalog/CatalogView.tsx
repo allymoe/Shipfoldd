@@ -70,8 +70,8 @@ export async function CatalogView({ basePath, filters, title, intro, accent }: {
         <Facet title="Built with" note="Pick several to narrow down">
           <div className="flex flex-wrap gap-1.5">
             {techs.map((t) => (
-              <Link key={t} href={toggleTech(t)} aria-pressed={chosenTech.includes(t)} className="chip h-8 px-3">
-                {chosenTech.includes(t) && <Check size={13} />}{t}
+              <Link key={t} href={toggleTech(t)} aria-current={chosenTech.includes(t) ? "true" : undefined} className="chip h-8 px-3">
+                {chosenTech.includes(t) && <><Check size={13} aria-hidden="true" /><span className="sr-only">Selected: </span></>}{t}
               </Link>
             ))}
           </div>
@@ -112,6 +112,7 @@ export async function CatalogView({ basePath, filters, title, intro, accent }: {
             <div className="panel mt-2 p-5">{facets}</div>
           </details>
 
+          <h2 className="sr-only">Results</h2>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
             <p className="text-sm text-ink-2" aria-live="polite">{total} {total === 1 ? "product" : "products"}{filters.q ? ` for “${filters.q}”` : ""}</p>
             <SortSelect value={filters.sort ?? "popular"} />

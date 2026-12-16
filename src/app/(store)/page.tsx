@@ -10,6 +10,9 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { toCardData } from "@/components/product/cards";
 import { HeroStage } from "@/components/home/HeroStage";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export const dynamic = "force-dynamic";
 
