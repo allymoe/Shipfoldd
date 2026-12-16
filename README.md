@@ -4,6 +4,15 @@ A complete store for selling website templates, React and HTML/CSS/JS components
 
 "Shipfold" is a placeholder brand: rename it in **Admin → Settings** (store name) and replace the logo in `src/components/site/Logo.tsx` and `src/app/icon.svg`.
 
+## Run it on GitHub (Codespaces)
+
+1. On the repository page, choose **Code → Codespaces → Create codespace on main**.
+2. Wait for setup to finish (about 5–8 minutes the first time). It installs dependencies, starts PostgreSQL, migrates, loads all 370 products and builds the app.
+3. The store opens on the forwarded port **3000**. If it doesn't, open the **Ports** tab and click the globe icon next to port 3000.
+4. The admin login for that codespace is in `.devcontainer/admin-login.txt`.
+
+Every push to `main` also runs **CI** (`.github/workflows/ci.yml`): type check, unit tests, production build and the full browser end-to-end suite against PostgreSQL.
+
 ## What's inside
 
 **Storefront** — home page with an interactive live-demo stage · catalogue with search (Postgres full-text), filters by type, category, technology and price, sorting · ⌘K instant search · product pages with live demo (desktop / tablet / phone widths, full-screen), screenshots, hover/preview video, code preview, specs, changelog, docs, installation, reviews from verified owners, pre-sale questions · bundles · USD/KES switch · dark & light themes · mobile-first.

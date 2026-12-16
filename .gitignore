@@ -1,7 +1,8 @@
 node_modules
 .next
-storage
-storage-test
+# runtime uploads at the project root only (not src/lib/storage, which is source code)
+/storage
+/storage-test
 test-results
 playwright-report
 .env
@@ -10,4 +11,7 @@ playwright-report
 *.log
 next-env.d.ts
 *.tsbuildinfo
-backups
+/backups
+
+# Codespaces: generated admin login
+.devcontainer/admin-login.txt

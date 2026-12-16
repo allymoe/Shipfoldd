@@ -1,0 +1,22 @@
+# Codespaces / Dev Containers: the app container shares the database container's network,
+# so Postgres is reachable at localhost:5432 exactly as in the README.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shipfold
+      POSTGRES_PASSWORD: shipfold
+      POSTGRES_DB: shipfold
+    volumes:
+      - shipfold-db:/var/lib/postgresql/data
+
+volumes:
+  shipfold-db:
