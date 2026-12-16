@@ -7,7 +7,10 @@ cd "$(dirname "$0")/.."
 if [ -n "${CODESPACE_NAME:-}" ]; then
   PUBLIC_HOST="${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
   APP_URL="https://${PUBLIC_HOST}"
+  # Codespaces port forwarding rewrites the browser's Origin header to localhost:3000.
+  ACTION_ORIGINS="${PUBLIC_HOST},localhost:3000"
 else
+  ACTION_ORIGINS=""
   PUBLIC_HOST=""
   APP_URL="http://localhost:3000"
 fi
@@ -20,7 +23,7 @@ APP_SECRET=$(openssl rand -base64 48 | tr -d '\n')
 DATABASE_URL=postgres://shipfold:shipfold@localhost:5432/shipfold
 DATABASE_SSL=false
 TRUST_PROXY=true
-SERVER_ACTIONS_ALLOWED_ORIGINS=${PUBLIC_HOST}
+SERVER_ACTIONS_ALLOWED_ORIGINS=${ACTION_ORIGINS}
 STORAGE_DRIVER=local
 STORAGE_LOCAL_DIR=./storage
 EMAIL_DRIVER=log

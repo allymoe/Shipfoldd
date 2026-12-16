@@ -23,8 +23,10 @@ export function isSameOrigin(req: Request): boolean {
   if (!origin) return false;
   try {
     const o = new URL(origin);
-    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-    return o.host === host || o.origin === new URL(env.appUrl).origin;
+    // Accept the public host (behind a proxy), the direct Host header, or the configured APP_URL.
+    // Some proxies (e.g. GitHub Codespaces port forwarding) rewrite Origin to the local address.
+    const hosts = [req.headers.get("x-forwarded-host"), req.headers.get("host")].filter(Boolean);
+    return hosts.includes(o.host) || o.origin === new URL(env.appUrl).origin;
   } catch {
     return false;
   }
