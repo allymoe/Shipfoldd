@@ -18,12 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: s.description,
     openGraph: { siteName: s.siteName, type: "website", locale: "en_US" },
     twitter: { card: "summary_large_image" },
-    alternates: { canonical: "/" },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#eef0f4" }, { media: "(prefers-color-scheme: dark)", color: "#0d1017" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f7fa" }, { media: "(prefers-color-scheme: dark)", color: "#0e1122" }],
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('sf-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`;
@@ -33,10 +32,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const ga = s.gaMeasurementId.match(/^G-[A-Z0-9]{4,}$/) ? s.gaMeasurementId : null;
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="min-h-dvh bg-bg text-ink">
+        {/* sets the saved light/dark theme before first paint (no flash) */}
+        <Script id="sf-theme" strategy="beforeInteractive">{themeScript}</Script>
         {children}
         {ga && (
           <>

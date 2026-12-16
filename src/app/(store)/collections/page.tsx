@@ -9,7 +9,7 @@ export default async function CollectionsPage() {
   const [cols, { tag }] = await Promise.all([listCollections(), pricing()]);
   return (
     <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-      <h1 className="font-display text-4xl font-bold sm:text-5xl">Bundles &amp; collections</h1>
+      <h1 className="font-display text-4xl sm:text-5xl">Bundles &amp; collections</h1>
       <p className="mt-3 max-w-2xl text-lg text-ink-2">Hand-picked sets. Buy a bundle once and every product in it lands in your library.</p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cols.map((c) => {

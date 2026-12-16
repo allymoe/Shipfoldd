@@ -26,7 +26,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   return (
     <div className="card mx-auto max-w-3xl p-8 print:shadow-none sm:p-12">
       <div className="flex items-start justify-between gap-6">
-        <div><p className="font-display text-2xl font-bold">{s.siteName}</p><p className="text-sm text-ink-2">{s.supportEmail}</p></div>
+        <div><p className="font-display text-2xl">{s.siteName}</p><p className="text-sm text-ink-2">{s.supportEmail}</p></div>
         <div className="text-right"><p className="text-2xl font-semibold">Invoice</p><p className="text-sm text-ink-2">INV-SF-{o.number}</p></div>
       </div>
       <div className="mt-10 grid gap-6 text-sm sm:grid-cols-2">

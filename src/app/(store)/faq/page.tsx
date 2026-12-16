@@ -10,7 +10,7 @@ export default async function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
-      <h1 className="font-display text-4xl font-bold sm:text-5xl">Questions, answered</h1>
+      <h1 className="font-display text-4xl sm:text-5xl">Questions, answered</h1>
       <div className="mt-8 divide-y divide-line rounded-2xl bg-surface hairline">
         {s.faq.map((f) => (
           <details key={f.q} className="group p-5 [&_summary::-webkit-details-marker]:hidden">

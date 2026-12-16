@@ -3,7 +3,7 @@ import Link from "next/link";
 export function PageHead({ title, sub, actions }: { title: string; sub?: string; actions?: React.ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div><h1 className="font-display text-3xl font-bold">{title}</h1>{sub && <p className="mt-1 text-ink-2">{sub}</p>}</div>
+      <div><h1 className="font-display text-3xl">{title}</h1>{sub && <p className="mt-1 text-ink-2">{sub}</p>}</div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
@@ -19,7 +19,7 @@ export function Panel({ title, children, actions, className = "" }: { title?: st
 }
 
 export function Stat({ label, value, hint, href }: { label: string; value: string; hint?: string; href?: string }) {
-  const inner = (<><p className="text-sm text-ink-2">{label}</p><p className="mt-1 font-display text-3xl font-bold">{value}</p>{hint && <p className="mt-1 text-xs text-ink-3">{hint}</p>}</>);
+  const inner = (<><p className="text-sm text-ink-2">{label}</p><p className="mt-1 font-display text-3xl">{value}</p>{hint && <p className="mt-1 text-xs text-ink-3">{hint}</p>}</>);
   return href ? <Link href={href} className="card block p-5 hover:ring-2 hover:ring-accent">{inner}</Link> : <div className="card p-5">{inner}</div>;
 }
 

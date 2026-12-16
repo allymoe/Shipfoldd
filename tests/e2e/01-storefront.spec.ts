@@ -6,35 +6,35 @@ test.describe("Storefront", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Ship the interface");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Try it live");
     await expect(page.locator("iframe[title$='live demo']").first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Selling well this week" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Popular right now" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Bundles" })).toBeVisible();
-    await expect(page.getByText("4 products for").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Shop by category" })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
   test("catalogue filters by type, category, price and search", async ({ page }) => {
     await page.goto("/products?type=component");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Components");
-    await expect(page.locator("a[href='/products/pressable']")).toBeVisible();
-    await expect(page.locator("a[href='/products/ledgerline']")).toHaveCount(0);
+    await expect(page.locator("a[href=\'/products/pressable\']:not([aria-hidden])")).toBeVisible();
+    await expect(page.locator("a[href=\'/products/ledgerline\']:not([aria-hidden])")).toHaveCount(0);
 
     await page.goto("/products?price=free");
     await expect(page.getByText("1 product")).toBeVisible();
-    await expect(page.locator("a[href='/products/signal-login']")).toBeVisible();
+    await expect(page.locator("a[href=\'/products/signal-login\']:not([aria-hidden])")).toBeVisible();
 
     await page.goto("/categories/crm");
-    await expect(page.locator("a[href='/products/pipewise']")).toBeVisible();
+    await expect(page.locator("a[href=\'/products/pipewise\']:not([aria-hidden])")).toBeVisible();
 
     await page.goto("/products");
     await page.fill("#catalog-q", "inventory");
     await page.getByRole("button", { name: "Search", exact: true }).click();
     await expect(page).toHaveURL(/q=inventory/);
-    await expect(page.locator("a[href='/products/stockroom']")).toBeVisible();
+    await expect(page.locator("a[href=\'/products/stockroom\']:not([aria-hidden])")).toBeVisible();
 
     await page.goto("/products?sort=price_asc");
-    const first = page.locator("main a[href^='/products/']").first();
+    const first = page.locator("main article a[href^='/products/']:not([aria-hidden])").first();
     await expect(first).toHaveAttribute("href", "/products/signal-login");
   });
 

@@ -38,19 +38,19 @@ export function PreviewStudio({ name, slug, previewUrl, images, video, poster, s
         <div className="flex gap-1 overflow-x-auto scrollbar-none" role="tablist" aria-label="Preview">
           {tabs.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium ${tab === t.id ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2"}`}>{t.label}</button>
+              className={`whitespace-nowrap rounded-lg px-3.5 py-1.5 text-sm font-medium ${tab === t.id ? "bg-ink text-bg" : "text-ink-2 hover:bg-surface-2"}`}>{t.label}</button>
           ))}
         </div>
         {tab === "live" && previewUrl && (
           <div className="ml-auto flex items-center gap-1">
             {DEVICES.map((d) => (
               <button key={d.id} onClick={() => setDevice(d.id)} aria-label={`${d.label} width`} aria-pressed={device === d.id}
-                className={`grid h-8 w-8 place-items-center rounded-full ${device === d.id ? "bg-accent-soft text-accent" : "text-ink-3 hover:bg-surface-2"}`}><d.icon size={16} /></button>
+                className={`grid h-8 w-8 place-items-center rounded-lg ${device === d.id ? "bg-ink text-bg" : "text-ink-3 hover:bg-surface-2"}`}><d.icon size={16} /></button>
             ))}
             <span className="mx-1 h-5 w-px bg-line" />
-            <button onClick={() => setReloadKey((k) => k + 1)} aria-label="Reload demo" className="grid h-8 w-8 place-items-center rounded-full text-ink-3 hover:bg-surface-2"><RotateCw size={15} /></button>
-            <button onClick={fullscreen} aria-label="Full screen" className="grid h-8 w-8 place-items-center rounded-full text-ink-3 hover:bg-surface-2"><Maximize2 size={15} /></button>
-            <a href={`/preview/${slug}`} target="_blank" rel="noopener" aria-label="Open demo in a new tab" className="grid h-8 w-8 place-items-center rounded-full text-ink-3 hover:bg-surface-2"><ExternalLink size={15} /></a>
+            <button onClick={() => setReloadKey((k) => k + 1)} aria-label="Reload demo" className="grid h-8 w-8 place-items-center rounded-lg text-ink-3 hover:bg-surface-2"><RotateCw size={15} /></button>
+            <button onClick={fullscreen} aria-label="Full screen" className="grid h-8 w-8 place-items-center rounded-lg text-ink-3 hover:bg-surface-2"><Maximize2 size={15} /></button>
+            <a href={`/preview/${slug}`} target="_blank" rel="noopener" aria-label="Open demo in a new tab" className="grid h-8 w-8 place-items-center rounded-lg text-ink-3 hover:bg-surface-2"><ExternalLink size={15} /></a>
           </div>
         )}
       </div>

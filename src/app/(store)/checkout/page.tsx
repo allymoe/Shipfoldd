@@ -29,7 +29,7 @@ export default async function CheckoutPage() {
   const fmt = (n: number) => formatMoney(n, sum.currency);
   return (
     <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
-      <h1 className="font-display text-4xl font-bold">Checkout</h1>
+      <h1 className="font-display text-4xl">Checkout</h1>
       <p className="mt-2 text-ink-2">Signed in as {user.email}. Your files will be in your library as soon as the payment clears.</p>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="card p-6">

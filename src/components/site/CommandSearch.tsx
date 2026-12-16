@@ -6,10 +6,11 @@ import { Search, CornerDownLeft } from "lucide-react";
 
 type Hit = { slug: string; name: string; tagline: string; type: string; image: string | null; price: string };
 
-export function CommandSearch() {
+export function CommandSearch({ total }: { total?: number }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
+  const [hitsFor, setHitsFor] = useState<string | null>(null); // the query the listed hits belong to
   const [active, setActive] = useState(0);
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
@@ -30,7 +31,7 @@ export function CommandSearch() {
     const t = setTimeout(async () => {
       try {
         const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal });
-        if (r.ok) { setHits((await r.json()).items); setActive(0); }
+        if (r.ok) { setHits((await r.json()).items); setHitsFor(q); setActive(0); }
       } catch {}
     }, q ? 140 : 0);
     return () => { clearTimeout(t); ctrl.abort(); };
@@ -40,10 +41,12 @@ export function CommandSearch() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full px-3 text-sm text-ink-2 hover:bg-surface md:w-56 md:hairline" aria-label="Search products">
-        <Search size={17} />
-        <span className="hidden md:inline">Search products</span>
-        <kbd className="ml-auto hidden rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] md:inline">⌘K</kbd>
+      <button type="button" onClick={() => setOpen(true)} aria-keyshortcuts="Control+K Meta+K"
+        className="flex h-10 min-w-0 shrink items-center gap-2.5 rounded-[10px] px-2.5 text-sm text-ink-3 hover:text-ink md:w-full md:max-w-[440px] md:bg-surface md:px-3.5 md:hairline md:hover:shadow-[inset_0_0_0_1px_var(--line-2)]">
+        <Search size={17} className="shrink-0 text-ink-2" />
+        <span className="sr-only md:hidden">Search products</span>
+        <span className="hidden truncate md:inline">Search products{total ? <span className="text-ink-3">, all {total} of them</span> : null}</span>
+        <kbd aria-hidden="true" className="ml-auto hidden rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-ink-3 lg:inline">⌘K</kbd>
       </button>
       <AnimatePresence>
         {open && (
@@ -51,8 +54,13 @@ export function CommandSearch() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
             <motion.div role="dialog" aria-modal="true" aria-label="Search" onClick={(e) => e.stopPropagation()}
               initial={{ y: -12, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ type: "spring", stiffness: 420, damping: 32 }}
-              className="w-full max-w-xl overflow-hidden rounded-2xl bg-surface shadow-2xl hairline">
-              <form onSubmit={(e) => { e.preventDefault(); const h = hits[active]; go(h ? `/products/${h.slug}` : `/products?q=${encodeURIComponent(q)}`); }}
+              className="panel lift w-full max-w-xl overflow-hidden">
+              <form onSubmit={(e) => {
+                  e.preventDefault();
+                  // results still loading for what was just typed → run the full search instead of opening a stale hit
+                  const h = hitsFor === q ? hits[active] : undefined;
+                  if (h) go(`/products/${h.slug}`); else if (q.trim()) go(`/products?q=${encodeURIComponent(q.trim())}`);
+                }}
                 className="flex items-center gap-3 border-b border-line px-4">
                 <Search size={18} className="text-ink-3" />
                 <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search templates, components, tech…"
@@ -63,7 +71,7 @@ export function CommandSearch() {
                   className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-ink-3" aria-label="Search query" />
                 <kbd className="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-ink-3">esc</kbd>
               </form>
-              <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox">
+              <ul className={`max-h-[50vh] overflow-y-auto p-2 transition-opacity ${hitsFor === q ? "" : "opacity-60"}`} role="listbox" aria-busy={hitsFor !== q}>
                 {hits.map((h, i) => (
                   <li key={h.slug} role="option" aria-selected={i === active}>
                     <button type="button" onMouseEnter={() => setActive(i)} onClick={() => go(`/products/${h.slug}`)}
@@ -80,7 +88,16 @@ export function CommandSearch() {
                     </button>
                   </li>
                 ))}
-                {hits.length === 0 && <li className="p-6 text-center text-sm text-ink-2">No matches. Press Enter to search the whole catalogue.</li>}
+                {hits.length === 0 && (
+                  <li className="p-5 text-sm text-ink-2">
+                    <p>{q ? <>No product names match “{q}”. Press Enter to search descriptions and tech too.</> : "Start typing a product, use case or technology."}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {["React", "Dashboard", "Landing page", "Sign in", "Kanban", "M-Pesa"].map((t) => (
+                        <button key={t} type="button" className="chip" onClick={() => setQ(t)}>{t}</button>
+                      ))}
+                    </div>
+                  </li>
+                )}
               </ul>
             </motion.div>
           </motion.div>

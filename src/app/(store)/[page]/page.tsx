@@ -19,7 +19,7 @@ export default async function ContentPage({ params }: Props) {
   if (!p) notFound();
   return (
     <article className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
-      <h1 className="font-display text-4xl font-bold sm:text-5xl">{p.title}</h1>
+      <h1 className="font-display text-4xl sm:text-5xl">{p.title}</h1>
       <p className="mt-2 text-sm text-ink-3">Last updated {formatDate(p.updatedAt)}</p>
       <div className="prose-sf mt-8" dangerouslySetInnerHTML={{ __html: renderMarkdown(p.body) }} />
     </article>

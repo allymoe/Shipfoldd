@@ -22,7 +22,7 @@ export default async function LibraryPage() {
     .where(and(eq(schema.entitlements.userId, user.id), isNull(schema.entitlements.revokedAt))).orderBy(desc(schema.entitlements.createdAt));
 
   if (!rows.length) return (
-    <div className="rounded-2xl border border-dashed border-line p-12 text-center">
+    <div className="rounded-[20px] border border-dashed border-line-2 p-12 text-center">
       <p className="text-lg font-semibold">Your library is empty</p>
       <p className="mt-1 text-ink-2">Products you buy show up here, ready to download.</p>
       <Link href="/products" className="btn btn-primary mt-5">Browse products</Link>

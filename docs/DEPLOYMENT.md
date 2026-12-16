@@ -40,6 +40,13 @@ On Render: Build `npm ci && npm run build && npm run db:migrate`, Start `npm sta
 - Database: `scripts/backup.sh` writes a gzipped `pg_dump`, keeps 14 days, and copies to `BACKUP_S3_URI` if set. Cron: `15 2 * * * cd /srv/shipfold && DATABASE_URL=… ./scripts/backup.sh`.
 - Files: enable **versioning** (and lifecycle rules) on the bucket.
 - Test a restore every quarter: `gunzip -c backups/<file>.sql.gz | psql "$DATABASE_URL"`.
+- **Restore point on every release** (works without `pg_dump`, e.g. on Railway where volume backups need a Pro plan):
+  `scripts/release.sh` first runs `scripts/db/snapshot.ts`, which writes every table as gzipped JSON to
+  `private/backups/<time>-release.json.gz` in the storage bucket. If the snapshot fails, the release stops and the live version keeps running.
+  Set `SNAPSHOT_BEFORE_RELEASE=false` to skip it. Restore (replaces all data, in one transaction):
+  `CONFIRM_RESTORE=yes npx tsx --conditions=react-server scripts/db/restore.ts private/backups/<file>.json.gz`
+- **Code rollback:** the version before each big release is kept as a branch (e.g. `rollback/pre-redesign`); redeploy an earlier deployment from the
+  Railway dashboard, or `git revert` the merge on `main` and push.
 
 ## 6. Updating
 `git pull && docker compose build && docker compose run --rm migrate && docker compose up -d app`. After schema changes in `src/db/schema.ts`, run `npm run db:generate` locally and commit the new SQL file in `drizzle/`.

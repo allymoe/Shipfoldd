@@ -12,7 +12,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <div className="flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div>
           <p className="text-sm text-ink-2">Signed in as {user.email}</p>
-          <h1 className="font-display text-4xl font-bold">Hi, {user.name.split(" ")[0]}</h1>
+          <h1 className="font-display text-4xl">Hi, {user.name.split(" ")[0]}</h1>
         </div>
         <div className="flex gap-2">
           {user.role === "admin" && <Link href="/admin" className="btn btn-ink btn-sm">Admin dashboard</Link>}

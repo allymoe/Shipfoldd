@@ -13,7 +13,7 @@ export async function AnnouncementBar() {
   if (!b) return null;
   const inner = <span className="font-medium">{b.text}</span>;
   return (
-    <div className="bg-ink px-4 py-2 print:hidden text-center text-[0.8125rem] text-bg">
+    <div className="bg-ink px-4 py-2 print:hidden text-center text-[0.8125rem] text-bg [text-wrap:balance]">
       {b.link ? <Link href={b.link} className="underline-offset-4 hover:underline">{inner}</Link> : inner}
     </div>
   );
