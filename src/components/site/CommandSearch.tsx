@@ -6,7 +6,7 @@ import { Search, CornerDownLeft } from "lucide-react";
 
 type Hit = { slug: string; name: string; tagline: string; type: string; image: string | null; price: string };
 
-export function CommandSearch() {
+export function CommandSearch({ total }: { total?: number }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
@@ -40,10 +40,11 @@ export function CommandSearch() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full px-3 text-sm text-ink-2 hover:bg-surface md:w-56 md:hairline" aria-label="Search products">
-        <Search size={17} />
-        <span className="hidden md:inline">Search products</span>
-        <kbd className="ml-auto hidden rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] md:inline">⌘K</kbd>
+      <button type="button" onClick={() => setOpen(true)} aria-label="Search products"
+        className="flex h-10 min-w-0 shrink items-center gap-2.5 rounded-[10px] px-2.5 text-sm text-ink-3 hover:text-ink md:w-full md:max-w-[440px] md:bg-surface md:px-3.5 md:hairline md:hover:shadow-[inset_0_0_0_1px_var(--line-2)]">
+        <Search size={17} className="shrink-0 text-ink-2" />
+        <span className="hidden truncate md:inline">{total ? `Search ${total} templates, components and apps` : "Search products"}</span>
+        <kbd className="ml-auto hidden rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-ink-3 lg:inline">⌘K</kbd>
       </button>
       <AnimatePresence>
         {open && (
@@ -51,7 +52,7 @@ export function CommandSearch() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
             <motion.div role="dialog" aria-modal="true" aria-label="Search" onClick={(e) => e.stopPropagation()}
               initial={{ y: -12, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ type: "spring", stiffness: 420, damping: 32 }}
-              className="w-full max-w-xl overflow-hidden rounded-2xl bg-surface shadow-2xl hairline">
+              className="panel lift w-full max-w-xl overflow-hidden">
               <form onSubmit={(e) => { e.preventDefault(); const h = hits[active]; go(h ? `/products/${h.slug}` : `/products?q=${encodeURIComponent(q)}`); }}
                 className="flex items-center gap-3 border-b border-line px-4">
                 <Search size={18} className="text-ink-3" />
@@ -80,7 +81,16 @@ export function CommandSearch() {
                     </button>
                   </li>
                 ))}
-                {hits.length === 0 && <li className="p-6 text-center text-sm text-ink-2">No matches. Press Enter to search the whole catalogue.</li>}
+                {hits.length === 0 && (
+                  <li className="p-5 text-sm text-ink-2">
+                    <p>{q ? <>No product names match “{q}”. Press Enter to search descriptions and tech too.</> : "Start typing a product, use case or technology."}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {["React", "Dashboard", "Landing page", "Sign in", "Kanban", "M-Pesa"].map((t) => (
+                        <button key={t} type="button" className="chip" onClick={() => setQ(t)}>{t}</button>
+                      ))}
+                    </div>
+                  </li>
+                )}
               </ul>
             </motion.div>
           </motion.div>

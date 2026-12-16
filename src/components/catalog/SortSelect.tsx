@@ -6,7 +6,7 @@ export function SortSelect({ value }: { value: string }) {
   return (
     <label className="flex items-center gap-2 text-sm">
       <span className="text-ink-2">Sort</span>
-      <select className="input h-9 w-auto py-0 text-sm" value={value} onChange={(e) => {
+      <select aria-label="Sort products" className="input h-9 w-auto py-0 text-sm" value={value} onChange={(e) => {
         const p = new URLSearchParams(sp.toString()); p.set("sort", e.target.value); p.delete("page");
         router.push(`${path}?${p.toString()}`);
       }}>

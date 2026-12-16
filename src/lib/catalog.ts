@@ -49,7 +49,9 @@ export async function listProducts(f: CatalogFilters = {}) {
   }
   if (f.type && ["template", "component", "app"].includes(f.type)) where.push(eq(schema.products.type, f.type as "template"));
   if (f.category) where.push(eq(schema.categories.slug, f.category));
-  if (f.tech) where.push(sql`${schema.products.techStack} @> ${JSON.stringify([f.tech])}::jsonb`);
+  // several technologies may be chosen ("React,TypeScript"): a product must use all of them
+  const techs = (f.tech ?? "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 6);
+  if (techs.length) where.push(sql`${schema.products.techStack} @> ${JSON.stringify(techs)}::jsonb`);
   if (f.price === "free") where.push(eq(schema.products.priceUsd, 0));
   if (f.price === "under25") where.push(and(gte(schema.products.priceUsd, 1), lte(schema.products.priceUsd, 2499))!);
   if (f.price === "25to75") where.push(and(gte(schema.products.priceUsd, 2500), lte(schema.products.priceUsd, 7500))!);
@@ -112,6 +114,18 @@ export async function listCategories() {
     id: schema.categories.id, slug: schema.categories.slug, name: schema.categories.name, description: schema.categories.description,
     count: sql<number>`(select count(*)::int from products p where p.category_id = "categories"."id" and p.status = 'published')`,
   }).from(schema.categories).orderBy(asc(schema.categories.sortOrder), asc(schema.categories.name));
+}
+
+/** For the home shelf: each category's count and the cover of its most popular product. */
+export async function categoryCovers() {
+  const rows = await db.execute<{ slug: string; name: string; description: string | null; count: number; key: string | null }>(sql`
+    select c.slug, c.name, c.description,
+      (select count(*)::int from products p where p.category_id = c.id and p.status = 'published') as count,
+      (select pi.storage_key from products p join product_images pi on pi.product_id = p.id
+        where p.category_id = c.id and p.status = 'published'
+        order by p.sales_count desc, p.featured desc, p.published_at desc, pi.sort_order, pi.created_at limit 1) as key
+    from categories c order by c.sort_order, c.name`);
+  return rows.rows.filter((r) => r.count > 0).map((r) => ({ ...r, image: mediaUrl(r.key) }));
 }
 
 export async function listCollections({ featuredOnly = false } = {}) {

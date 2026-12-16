@@ -11,4 +11,8 @@ if [ "${IMPORT_CATALOGUE:-true}" = "true" ]; then
   npx tsx --conditions=react-server scripts/catalog/import-batch.ts \
     "$(node -e "console.log(require('./seed-assets/catalog/manifest.json').map(p=>p.slug).join(','))")"
 fi
+if [ "${IMPORT_CATALOGUE:-true}" = "true" ]; then
+  echo "→ card thumbnails"
+  npx tsx --conditions=react-server scripts/catalog/attach-cards.ts
+fi
 echo "✔ release complete"

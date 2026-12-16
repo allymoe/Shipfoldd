@@ -29,9 +29,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   kesPerUsd: 129,
   gaMeasurementId: "",
   refundDays: 14,
-  heroTitle: "Ship the interface. Skip the blank page.",
+  heroTitle: "Try it live. Then take the code.",
   heroSubtitle:
-    "Production-ready templates, dashboards and UI components. Click through every live demo first, pay once, and download the source in seconds.",
+    "Templates, dashboards and UI components that run right here in your browser. Pay by card, PayPal or M-Pesa and download the source as soon as you're done.",
   trustPoints: [
     "Live demo for every product",
     "Instant download after payment",

@@ -11,7 +11,7 @@ export function NewsletterForm({ source = "footer" }: { source?: string }) {
         <input type="hidden" name="source" value={source} />
         <label className="sr-only" htmlFor={`nl-${source}`}>E-mail address</label>
         <input id={`nl-${source}`} name="email" type="email" required placeholder="you@studio.com" className="input h-10" autoComplete="email" />
-        <button disabled={pending} className="btn btn-ink btn-sm h-10">Subscribe</button>
+        <button disabled={pending} className="btn btn-primary btn-sm h-10">Subscribe</button>
       </div>
       {state && !state.ok && <p className="mt-2 text-sm text-hot" role="alert">{state.message}</p>}
     </form>
