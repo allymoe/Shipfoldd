@@ -8,7 +8,8 @@ A complete store for selling website templates, React and HTML/CSS/JS components
 
 1. On the repository page, choose **Code → Codespaces → Create codespace on main**.
 2. Wait for setup to finish (about 5–8 minutes the first time). It installs dependencies, starts PostgreSQL, migrates, loads all 370 products and builds the app.
-3. The store opens on the forwarded port **3000**. If it doesn't, open the **Ports** tab and click the globe icon next to port 3000.
+3. The store opens on the forwarded port **3000**. If it doesn't, open the **Ports** tab and click the globe icon next to port 3000. If port 3000 isn't listed, click **Add Port** and enter `3000`.
+   Codespaces ports are **private** by default (only you, signed in to GitHub, can open them). The product live demos run in a locked-down sandbox frame that doesn't carry your GitHub sign-in, so on a private port they appear **unstyled**. To see them properly, right-click port 3000 → **Port Visibility → Public**. Note that this lets anyone with the link open the store until the codespace stops. Demos are unaffected on localhost and in a real deployment.
 4. The admin login for that codespace is in `.devcontainer/admin-login.txt`.
 
 Every push to `main` also runs **CI** (`.github/workflows/ci.yml`): type check, unit tests, production build and the full browser end-to-end suite against PostgreSQL.

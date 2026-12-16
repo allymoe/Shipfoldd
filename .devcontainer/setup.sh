@@ -48,4 +48,6 @@ npx tsx --conditions=react-server scripts/catalog/import-batch.ts \
 # next.config reads SERVER_ACTIONS_ALLOWED_ORIGINS at build time.
 set -a; . ./.env.local; set +a
 npm run build
-echo "✔ Shipfold is set up. Admin login is in .devcontainer/admin-login.txt"
+# postStartCommand can run while this first-time setup is still going, so start the server here too.
+bash .devcontainer/start.sh
+echo "✔ Shipfold is set up and running on port 3000. Admin login is in .devcontainer/admin-login.txt"
